@@ -1,0 +1,1011 @@
+{
+  "version": 1,
+  "brand": {
+    "name": "Marqetise",
+    "tagline": "Beyond Marketing",
+    "about": "Marqetise is a storytelling-led digital solutions business established to help businesses grow, equip people with practical digital skills and progressively build capabilities in responsible digital practices and cybersecurity.",
+    "positioning": "Marqetise is a storytelling-led digital solutions company helping businesses grow, equipping people with practical digital skills, and developing capabilities that help organizations navigate digital risks.",
+    "principle": "Its distinguishing principle is to look beyond individual deliverables and consider the strategy, systems, skills and responsible practices needed to achieve meaningful outcomes.",
+    "vision": "To become a trusted African digital solutions company with global reach, recognized for driving business growth, developing digital talent and advancing responsible digital practices.",
+    "mission": "To help businesses grow, empower people through practical digital education, and enable organizations to navigate the digital landscape with greater confidence through strategic, creative and responsible solutions.",
+    "ambition": "The business’ longer-term ambition is to become a trusted African digital solutions company with global reach."
+  },
+  "settings": {
+    "siteName": "Marqetise",
+    "tagline": "Beyond Marketing",
+    "contact": {
+      "email": "[email address — to be provided]",
+      "phone": "[phone / WhatsApp — to be provided]",
+      "location": "[office location — to be provided]",
+      "hours": "[business hours — to be provided]"
+    },
+    "socials": [
+      {
+        "name": "Instagram",
+        "url": ""
+      },
+      {
+        "name": "TikTok",
+        "url": ""
+      },
+      {
+        "name": "LinkedIn",
+        "url": ""
+      },
+      {
+        "name": "X",
+        "url": ""
+      },
+      {
+        "name": "Facebook",
+        "url": ""
+      }
+    ],
+    "seo": {
+      "title": "Marqetise — Beyond Marketing",
+      "description": "Marqetise — a storytelling-led digital solutions company. Digital Growth, Academy and Cybersecurity. Beyond Marketing.",
+      "ogImage": "/img/hero.webp",
+      "keywords": "digital marketing Ghana, social media management, brand strategy, digital skills training, Marqetise Academy"
+    },
+    "colors": {
+      "primary": "#113DA5",
+      "accent": "#F36409"
+    },
+    "nav": [
+      {
+        "label": "About",
+        "to": "/about",
+        "badge": "",
+        "visible": true
+      },
+      {
+        "label": "Services",
+        "to": "/services",
+        "badge": "",
+        "visible": true
+      },
+      {
+        "label": "Academy",
+        "to": "/academy",
+        "badge": "",
+        "visible": true
+      },
+      {
+        "label": "Cybersecurity",
+        "to": "/cybersecurity",
+        "badge": "Soon",
+        "visible": true
+      },
+      {
+        "label": "Contact",
+        "to": "/contact",
+        "badge": "",
+        "visible": true
+      }
+    ],
+    "navCta": {
+      "label": "Book a consultation",
+      "to": "/contact"
+    },
+    "footerNote": "Images marked “Illustrative” are AI-generated and do not depict Marqetise staff or clients."
+  },
+  "units": [
+    {
+      "key": "growth",
+      "name": "Marqetise Digital Growth",
+      "short": "Digital Growth",
+      "desc": "Digital marketing, brand strategy, content creation, advertising and related growth services.",
+      "focus": "Our immediate commercial priority: strengthening Digital Growth, increasing recurring client revenue and establishing more predictable operations.",
+      "to": "/services",
+      "status": "Active",
+      "img": "/img/svc-content.webp",
+      "summary": "Digital marketing, brand strategy, content creation, advertising and related growth services."
+    },
+    {
+      "key": "academy",
+      "name": "Marqetise Academy",
+      "short": "Academy",
+      "desc": "Practical digital skills education and professional training.",
+      "focus": "The Academy focuses on repeatable training delivery and reliable enrolment processes.",
+      "to": "/academy",
+      "status": "Enrolling",
+      "img": "/img/academy-class.webp",
+      "summary": "Practical digital skills education and professional training."
+    },
+    {
+      "key": "cyber",
+      "name": "Marqetise Cybersecurity",
+      "short": "Cybersecurity",
+      "desc": "A developing business unit focused on building competence and validating demand for digital safety, cybersecurity awareness and, in later stages, appropriate governance, risk and compliance support.",
+      "focus": "Cybersecurity is being developed progressively, with services introduced only when the necessary knowledge, experience, demand and delivery capacity have been established.",
+      "to": "/cybersecurity",
+      "status": "In development",
+      "img": "/img/cyber.webp",
+      "summary": "Building competence in digital safety and cybersecurity awareness — introduced only when we’re ready to deliver."
+    }
+  ],
+  "timeline": [
+    {
+      "date": "19 March 2025",
+      "name": "DigiGrowth Hub",
+      "text": "The business begins as DigiGrowth Hub."
+    },
+    {
+      "date": "2025",
+      "name": "Alira Digital",
+      "text": "The brand evolves as Alira Digital."
+    },
+    {
+      "date": "2025",
+      "name": "Akéya Digital",
+      "text": "A further evolution as Akéya Digital."
+    },
+    {
+      "date": "September 2025",
+      "name": "Marqetise",
+      "text": "The Marqetise brand is adopted, moving beyond individual marketing services towards an integrated digital solutions company with training and cybersecurity capabilities."
+    }
+  ],
+  "values": [
+    {
+      "name": "Excellence",
+      "icon": "Gem",
+      "text": "Deliver thoughtful, high-quality work and continually improve standards."
+    },
+    {
+      "name": "Growth",
+      "icon": "TrendingUp",
+      "text": "Pursue sustainable business growth while helping clients and learners progress."
+    },
+    {
+      "name": "Integrity",
+      "icon": "ShieldCheck",
+      "text": "Communicate honestly, honour commitments and represent capabilities accurately."
+    },
+    {
+      "name": "Innovation",
+      "icon": "Lightbulb",
+      "text": "Explore useful ideas, tools and methods that solve real problems."
+    },
+    {
+      "name": "Impact",
+      "icon": "Target",
+      "text": "Prioritize measurable value for clients, learners and the wider community."
+    },
+    {
+      "name": "Lifelong learning",
+      "icon": "BookOpen",
+      "text": "Build knowledge continuously and adapt to changing digital environments."
+    }
+  ],
+  "services": [
+    {
+      "slug": "social",
+      "icon": "MessagesSquare",
+      "title": "Social media strategy and management",
+      "img": "/img/svc-social.webp",
+      "blurb": "Platform-specific strategy, planned content and steady community engagement — measured and improved.",
+      "items": [
+        "Social media audits",
+        "Platform-specific strategies",
+        "Content planning and calendar development",
+        "Caption writing and content publishing",
+        "Community engagement planning",
+        "Performance reporting and recommendations"
+      ]
+    },
+    {
+      "slug": "brand",
+      "icon": "Palette",
+      "title": "Brand strategy and identity",
+      "img": "/img/svc-brand.webp",
+      "blurb": "Positioning, voice and a visual identity that hold together everywhere your brand shows up.",
+      "items": [
+        "Brand positioning and messaging",
+        "Brand voice development",
+        "Logo and visual identity services",
+        "Brand consistency guidance",
+        "Strategic brand communication"
+      ]
+    },
+    {
+      "slug": "content",
+      "icon": "Clapperboard",
+      "title": "Content creation and copywriting",
+      "img": "/img/svc-content.webp",
+      "blurb": "Storytelling-led content and copy — from short-form video scripts to website words.",
+      "items": [
+        "Social media content",
+        "Short-form video concepts and scripts",
+        "Campaign messaging",
+        "Website and promotional copy",
+        "Storytelling-led brand content"
+      ]
+    },
+    {
+      "slug": "ads",
+      "icon": "Megaphone",
+      "title": "Paid advertising",
+      "img": "/img/svc-ads.webp",
+      "blurb": "Campaigns across Meta, Google, LinkedIn and TikTok, planned and optimized within the agreed scope.",
+      "items": [
+        "Meta advertising",
+        "Google advertising",
+        "LinkedIn advertising",
+        "TikTok advertising, where suitable",
+        "Campaign planning, execution and optimization within the agreed scope"
+      ]
+    },
+    {
+      "slug": "campaigns",
+      "icon": "ChartNoAxesCombined",
+      "title": "Digital campaigns and optimization",
+      "img": "/img/svc-campaigns.webp",
+      "blurb": "Email, SEO and conversion work, with honest performance analysis.",
+      "items": [
+        "Email and digital campaigns",
+        "Search engine optimization",
+        "Website content and conversion optimization",
+        "Campaign performance analysis"
+      ]
+    },
+    {
+      "slug": "workshops",
+      "icon": "Presentation",
+      "title": "Workshops and consultations",
+      "img": "/img/svc-workshops.webp",
+      "blurb": "Hands-on sessions and consultations for teams and professionals.",
+      "items": [
+        "Digital marketing workshops",
+        "Brand and social media consultations",
+        "Content creation training for teams and professionals"
+      ]
+    }
+  ],
+  "courses": [
+    {
+      "slug": "digital-marketing-starters-class",
+      "code": "DMS",
+      "title": "Digital Marketing Starter’s Class",
+      "price": "GHS 1,200",
+      "purpose": "Equip learners with foundational practical digital marketing skills.",
+      "delivery": "In-person & Online",
+      "duration": "8 Weeks",
+      "img": "/img/course-dm.webp",
+      "unitLabel": "Week",
+      "modules": [
+        {
+          "title": "Digital Marketing Foundations",
+          "items": [
+            "Introduction to Digital Marketing",
+            "Digital Marketing Channels",
+            "Branding Fundamentals",
+            "Consumer Psychology Basics",
+            "Content Pillars & Messaging"
+          ]
+        },
+        {
+          "title": "Social Media Marketing",
+          "items": [
+            "Platform Essentials (TikTok, IG, FB, LinkedIn, X)",
+            "Understanding Algorithms",
+            "Audience Research",
+            "Content Types & Formats",
+            "Building Content Pillars (Practical)"
+          ]
+        },
+        {
+          "title": "Content Creation",
+          "items": [
+            "Writing for Digital",
+            "Hooks, Storytelling, CTA",
+            "Caption Writing",
+            "Scriptwriting for TikTok/Reels",
+            "Video Production Basics (Phone Editing)",
+            "Practical Video Creation"
+          ]
+        },
+        {
+          "title": "Design Essentials",
+          "items": [
+            "Canva: Beginner → Intermediate",
+            "Principles of Good Design",
+            "Social Media Design (Posters, Carousels, Flyers)",
+            "Practical: Branded Content Pack"
+          ]
+        },
+        {
+          "title": "Ads & Paid Promotion",
+          "items": [
+            "Introduction to Paid Ads",
+            "Facebook/Meta Ads Structure",
+            "Audience Targeting",
+            "Ad Creatives",
+            "Practical: Live Ad Setup Demo"
+          ]
+        },
+        {
+          "title": "Analytics & Reporting",
+          "items": [
+            "Metrics That Matter",
+            "Reading Meta, IG & TikTok Insights",
+            "Monthly Reporting Structure",
+            "Data Interpretation & Recommendations",
+            "Practical: Build a Sample Report"
+          ]
+        },
+        {
+          "title": "SEO & Website Basics",
+          "items": [
+            "How Search Engines Work",
+            "On-Page SEO",
+            "Keyword Research",
+            "Essential Website Pages & Best Practices",
+            "Practical: Optimize a Page for SEO"
+          ]
+        },
+        {
+          "title": "Portfolio & Career Development",
+          "items": [
+            "Packaging Your Skills",
+            "Building a Beginner Portfolio",
+            "Client Management & Communication",
+            "Pricing & Invoicing",
+            "Interview Preparation",
+            "Practical: Portfolio Presentation + Mock Interview"
+          ]
+        }
+      ],
+      "cohorts": [
+        {
+          "id": "DMS-1",
+          "name": "Next cohort",
+          "start": "",
+          "end": "",
+          "mode": "In-person & Online",
+          "seats": "",
+          "status": "Planning"
+        }
+      ]
+    },
+    {
+      "slug": "storytelling-content-creation",
+      "code": "STC",
+      "title": "Storytelling Content Creation",
+      "price": "GHS 500",
+      "purpose": "Help learners use storytelling to develop more engaging and purposeful content.",
+      "delivery": "Hybrid",
+      "duration": "1 Week",
+      "img": "/img/course-story.webp",
+      "unitLabel": "Part",
+      "modules": [
+        {
+          "title": "The Story-First Mindset",
+          "items": [
+            "Chapter 1: Why Stories Matter",
+            "Chapter 2: Becoming a Story-First Creator",
+            "Chapter 3: Finding Stories Hidden in Your Skill"
+          ]
+        },
+        {
+          "title": "Creating Stories That Sell",
+          "items": [
+            "Chapter 4: The Anatomy of a Great Story",
+            "Chapter 5: Understanding Your Audience",
+            "Chapter 6: Writing Hooks That Stop the Scroll",
+            "Chapter 7: Script writing for Short-Form Content",
+            "Chapter 8: Storyboarding Your Vision"
+          ]
+        },
+        {
+          "title": "Bringing Stories to Life",
+          "items": [
+            "Chapter 9: Smartphone Videography",
+            "Chapter 10: Lighting and Composition",
+            "Chapter 11: Audio That Builds Trust",
+            "Chapter 12: Capturing B-Roll"
+          ]
+        },
+        {
+          "title": "Editing Psychology",
+          "items": [
+            "Chapter 13: Editing with Purpose",
+            "Chapter 14: CapCut Workflow",
+            "Chapter 15: Music, Captions & Pacing"
+          ]
+        },
+        {
+          "title": "Becoming a Creator",
+          "items": [
+            "Chapter 16: Building Your Personal Brand",
+            "Chapter 17: Publishing Strategy",
+            "Chapter 18: The 30-Day Challenge",
+            "Chapter 19: Becoming a Lifelong Story-First Creator"
+          ]
+        }
+      ],
+      "cohorts": [
+        {
+          "id": "STC-1",
+          "name": "Next cohort",
+          "start": "",
+          "end": "",
+          "mode": "Hybrid",
+          "seats": "",
+          "status": "Planning"
+        }
+      ]
+    }
+  ],
+  "team": [
+    {
+      "id": "t1",
+      "name": "",
+      "role": "",
+      "photo": "",
+      "bio": "",
+      "visible": true
+    },
+    {
+      "id": "t2",
+      "name": "",
+      "role": "",
+      "photo": "",
+      "bio": "",
+      "visible": true
+    },
+    {
+      "id": "t3",
+      "name": "",
+      "role": "",
+      "photo": "",
+      "bio": "",
+      "visible": true
+    },
+    {
+      "id": "t4",
+      "name": "",
+      "role": "",
+      "photo": "",
+      "bio": "",
+      "visible": true
+    }
+  ],
+  "testimonials": [
+    {
+      "id": "q1",
+      "quote": "",
+      "name": "",
+      "role": "",
+      "company": "",
+      "published": true
+    }
+  ],
+  "caseStudies": [
+    {
+      "id": "cs1",
+      "title": "Social content system",
+      "tag": "Social media · Content",
+      "img": "/img/case-1.webp",
+      "client": "",
+      "brief": "",
+      "results": "",
+      "concept": true,
+      "status": "Published"
+    },
+    {
+      "id": "cs2",
+      "title": "Brand identity & website copy",
+      "tag": "Brand · Copywriting",
+      "img": "/img/case-2.webp",
+      "client": "",
+      "brief": "",
+      "results": "",
+      "concept": true,
+      "status": "Published"
+    }
+  ],
+  "media": [
+    {
+      "id": "/img/about-team.webp",
+      "src": "/img/about-team.webp",
+      "name": "about-team.webp",
+      "alt": "Illustrative: a creative team collaborating around a storyboard wall",
+      "w": 1280,
+      "h": 720,
+      "kb": 92,
+      "kind": "Illustration",
+      "generated": true
+    },
+    {
+      "id": "/img/academy-class.webp",
+      "src": "/img/academy-class.webp",
+      "name": "academy-class.webp",
+      "alt": "Illustrative: learners working together on laptops with a facilitator",
+      "w": 1280,
+      "h": 720,
+      "kb": 70,
+      "kind": "Illustration",
+      "generated": true
+    },
+    {
+      "id": "/img/case-1.webp",
+      "src": "/img/case-1.webp",
+      "name": "case-1.webp",
+      "alt": "Concept mockup: social content system",
+      "w": 1152,
+      "h": 864,
+      "kb": 69,
+      "kind": "Illustration",
+      "generated": true
+    },
+    {
+      "id": "/img/case-2.webp",
+      "src": "/img/case-2.webp",
+      "name": "case-2.webp",
+      "alt": "Concept mockup: brand identity and website copy",
+      "w": 1152,
+      "h": 864,
+      "kb": 63,
+      "kind": "Illustration",
+      "generated": true
+    },
+    {
+      "id": "/img/course-dm.webp",
+      "src": "/img/course-dm.webp",
+      "name": "course-dm.webp",
+      "alt": "Illustrative: a learner designing on a laptop",
+      "w": 1152,
+      "h": 864,
+      "kb": 110,
+      "kind": "Illustration",
+      "generated": true
+    },
+    {
+      "id": "/img/course-story.webp",
+      "src": "/img/course-story.webp",
+      "name": "course-story.webp",
+      "alt": "Illustrative: filming a storyteller with a smartphone",
+      "w": 1152,
+      "h": 864,
+      "kb": 36,
+      "kind": "Illustration",
+      "generated": true
+    },
+    {
+      "id": "/img/cyber.webp",
+      "src": "/img/cyber.webp",
+      "name": "cyber.webp",
+      "alt": "Illustrative: a glass shield with a padlock",
+      "w": 1152,
+      "h": 864,
+      "kb": 68,
+      "kind": "Illustration",
+      "generated": true
+    },
+    {
+      "id": "/img/hero.webp",
+      "src": "/img/hero.webp",
+      "name": "hero.webp",
+      "alt": "Illustrative: a creator filming with a smartphone gimbal",
+      "w": 1280,
+      "h": 720,
+      "kb": 22,
+      "kind": "Illustration",
+      "generated": true
+    },
+    {
+      "id": "/img/svc-ads.webp",
+      "src": "/img/svc-ads.webp",
+      "name": "svc-ads.webp",
+      "alt": "Illustrative: 3D advertising and growth elements",
+      "w": 1152,
+      "h": 864,
+      "kb": 48,
+      "kind": "Illustration",
+      "generated": true
+    },
+    {
+      "id": "/img/svc-brand.webp",
+      "src": "/img/svc-brand.webp",
+      "name": "svc-brand.webp",
+      "alt": "Illustrative: brand identity swatches and logo sketches",
+      "w": 1152,
+      "h": 864,
+      "kb": 44,
+      "kind": "Illustration",
+      "generated": true
+    },
+    {
+      "id": "/img/svc-campaigns.webp",
+      "src": "/img/svc-campaigns.webp",
+      "name": "svc-campaigns.webp",
+      "alt": "Illustrative: campaign dashboards and growth charts",
+      "w": 1152,
+      "h": 864,
+      "kb": 48,
+      "kind": "Illustration",
+      "generated": true
+    },
+    {
+      "id": "/img/svc-content.webp",
+      "src": "/img/svc-content.webp",
+      "name": "svc-content.webp",
+      "alt": "Illustrative: a content creator recording a video",
+      "w": 1152,
+      "h": 864,
+      "kb": 32,
+      "kind": "Illustration",
+      "generated": true
+    },
+    {
+      "id": "/img/svc-social.webp",
+      "src": "/img/svc-social.webp",
+      "name": "svc-social.webp",
+      "alt": "Illustrative: social media posts and engagement",
+      "w": 1152,
+      "h": 864,
+      "kb": 54,
+      "kind": "Illustration",
+      "generated": true
+    },
+    {
+      "id": "/img/svc-workshops.webp",
+      "src": "/img/svc-workshops.webp",
+      "name": "svc-workshops.webp",
+      "alt": "Illustrative: a hands-on digital marketing workshop",
+      "w": 1152,
+      "h": 864,
+      "kb": 80,
+      "kind": "Illustration",
+      "generated": true
+    },
+    {
+      "id": "/logo.png",
+      "src": "/logo.png",
+      "name": "logo.png",
+      "alt": "Marqetise logo",
+      "w": 900,
+      "h": 241,
+      "kb": 27,
+      "kind": "Logo",
+      "generated": false
+    },
+    {
+      "id": "/logo-white.png",
+      "src": "/logo-white.png",
+      "name": "logo-white.png",
+      "alt": "Marqetise logo (white)",
+      "w": 900,
+      "h": 241,
+      "kb": 23,
+      "kind": "Logo",
+      "generated": false
+    },
+    {
+      "id": "/mark.png",
+      "src": "/mark.png",
+      "name": "mark.png",
+      "alt": "Marqetise plane-and-target mark",
+      "w": 428,
+      "h": 558,
+      "kb": 11,
+      "kind": "Logo",
+      "generated": false
+    },
+    {
+      "id": "/favicon.png",
+      "src": "/favicon.png",
+      "name": "favicon.png",
+      "alt": "Marqetise favicon",
+      "w": 64,
+      "h": 64,
+      "kb": 3,
+      "kind": "Logo",
+      "generated": false
+    }
+  ],
+  "pages": {
+    "home": {
+      "hero": {
+        "eyebrow": "Storytelling-led digital solutions · Ghana",
+        "title": "Beyond marketing.",
+        "text": "We help businesses grow, equip people with practical digital skills, and build the capabilities to navigate digital risk.",
+        "image": "/img/hero.webp",
+        "cta1": {
+          "label": "Book a consultation",
+          "to": "/contact"
+        },
+        "cta2": {
+          "label": "Explore the Academy",
+          "to": "/academy"
+        },
+        "chips": [
+          "Strategy",
+          "Systems",
+          "Skills",
+          "Responsible practice"
+        ]
+      },
+      "units": {
+        "eyebrow": "Three business units · one direction",
+        "title": "Growth, skills and safety — under one roof.",
+        "text": "Its distinguishing principle is to look beyond individual deliverables and consider the strategy, systems, skills and responsible practices needed to achieve meaningful outcomes.",
+        "tagline": "Beyond Marketing.",
+        "taglineNote": "Our tagline — and the way we work.",
+        "stats": [
+          {
+            "n": 3,
+            "label": "Business units"
+          },
+          {
+            "n": 6,
+            "label": "Service areas"
+          },
+          {
+            "n": 2,
+            "label": "Academy courses"
+          },
+          {
+            "n": 8,
+            "label": "Weeks in the Starter’s Class"
+          }
+        ]
+      },
+      "services": {
+        "eyebrow": "(01) Digital Growth services",
+        "title": "Six ways we move a brand forward.",
+        "cta": {
+          "label": "All services",
+          "to": "/services"
+        }
+      },
+      "approach": {
+        "eyebrow": "How we think",
+        "title": "Storytelling first. Outcomes always.",
+        "text": "We consider the strategy, systems, skills and responsible practices needed to achieve meaningful outcomes.",
+        "image": "/img/about-team.webp",
+        "quote": "Look beyond individual deliverables.",
+        "steps": [
+          {
+            "icon": "Compass",
+            "t": "Strategy",
+            "d": "Positioning, messaging and platform choices before a single post goes out."
+          },
+          {
+            "icon": "Layers",
+            "t": "Systems",
+            "d": "Calendars, reporting and processes that make growth predictable."
+          },
+          {
+            "icon": "GraduationCap",
+            "t": "Skills",
+            "d": "Practical training so teams and learners can keep the momentum."
+          },
+          {
+            "icon": "ShieldCheck",
+            "t": "Responsible practice",
+            "d": "Honest communication and safer digital habits, built in from the start."
+          }
+        ]
+      },
+      "academy": {
+        "eyebrow": "(02) Marqetise Academy",
+        "title": "Your boarding pass to practical digital skills.",
+        "cta": {
+          "label": "All courses",
+          "to": "/academy"
+        }
+      },
+      "work": {
+        "eyebrow": "Selected work",
+        "title": "Case studies, coming in to land.",
+        "text": "Real client results will appear here once approved for publication. The visuals below are concept mockups."
+      },
+      "cta": {
+        "title": "Let’s take your brand beyond marketing.",
+        "text": "Tell us where you want to grow — strategy, content, ads or skills — and we’ll map the route."
+      }
+    },
+    "about": {
+      "hero": {
+        "eyebrow": "About Marqetise",
+        "prefix": "We’re",
+        "names": [
+          "DigiGrowth Hub",
+          "Alira Digital",
+          "Akéya Digital",
+          "marqetise"
+        ],
+        "text": "Marqetise is a storytelling-led digital solutions business established to help businesses grow, equip people with practical digital skills and progressively build capabilities in responsible digital practices and cybersecurity."
+      },
+      "banner": {
+        "image": "/img/about-team.webp",
+        "established": "19 March 2025",
+        "adopted": "September 2025"
+      },
+      "vision": {
+        "vision": "To become a trusted African digital solutions company with global reach, recognized for driving business growth, developing digital talent and advancing responsible digital practices.",
+        "mission": "To help businesses grow, empower people through practical digital education, and enable organizations to navigate the digital landscape with greater confidence through strategic, creative and responsible solutions.",
+        "positioning": "Marqetise is a storytelling-led digital solutions company helping businesses grow, equipping people with practical digital skills, and developing capabilities that help organizations navigate digital risks.",
+        "principle": "Its distinguishing principle is to look beyond individual deliverables and consider the strategy, systems, skills and responsible practices needed to achieve meaningful outcomes."
+      },
+      "timeline": {
+        "eyebrow": "Our journey",
+        "title": "Four names. One flight path."
+      },
+      "values": {
+        "eyebrow": "Core values",
+        "title": "Six values on every flight."
+      },
+      "priorities": {
+        "eyebrow": "Where we’re focused",
+        "title": "Priorities for each unit.",
+        "text": "The business’ longer-term ambition is to become a trusted African digital solutions company with global reach."
+      },
+      "team": {
+        "eyebrow": "The team",
+        "title": "The people behind the plane.",
+        "text": "Team profiles will be added once names, roles and photos are approved."
+      },
+      "cta": {
+        "title": "Let’s take your brand beyond marketing.",
+        "text": "Tell us where you want to grow — strategy, content, ads or skills — and we’ll map the route."
+      }
+    },
+    "services": {
+      "hero": {
+        "eyebrow": "Marqetise Digital Growth",
+        "title": "Services that go beyond marketing.",
+        "text": "Digital marketing, brand strategy, content creation, advertising and related growth services. Strategy, content and campaigns — built around the story your brand needs to tell.",
+        "image": "/img/svc-ads.webp",
+        "chips": [
+          "Meta · Google · LinkedIn · TikTok",
+          "Storytelling-led"
+        ]
+      },
+      "detailCta": "Talk to us about this",
+      "cta": {
+        "title": "Not sure where to start?",
+        "text": "Book a consultation and we’ll look at your brand, channels and goals together."
+      }
+    },
+    "academy": {
+      "hero": {
+        "eyebrow": "Marqetise Academy",
+        "title": "Practical digital skills, ready for take-off.",
+        "text": "Practical digital skills education and professional training. The Academy focuses on repeatable training delivery and reliable enrolment processes.",
+        "image": "/img/course-dm.webp",
+        "chips": [
+          "In-person & online",
+          "Now enrolling"
+        ],
+        "cta": "See courses"
+      },
+      "banner": {
+        "image": "/img/academy-class.webp",
+        "stats": [
+          {
+            "v": "2",
+            "label": "Courses"
+          },
+          {
+            "v": "13",
+            "label": "Modules in total"
+          },
+          {
+            "v": "Hybrid",
+            "label": "In-person & online"
+          }
+        ]
+      },
+      "courses": {
+        "eyebrow": "Choose your flight",
+        "title": "Two courses. Tap a ticket to board."
+      },
+      "why": {
+        "eyebrow": "Learn by doing",
+        "title": "Every module ends in something you can show.",
+        "text": "From a branded content pack to a live ad setup demo, a sample report and a portfolio presentation — the curriculum is built around practicals.",
+        "feats": [
+          {
+            "icon": "MonitorPlay",
+            "t": "In-person & online",
+            "d": "The Starter’s Class runs in-person and online; Storytelling is hybrid."
+          },
+          {
+            "icon": "Clapperboard",
+            "t": "Phone-first production",
+            "d": "Smartphone videography, lighting, audio and CapCut editing."
+          },
+          {
+            "icon": "ChartNoAxesCombined",
+            "t": "Ads & analytics",
+            "d": "Meta ads structure, insights and monthly reporting."
+          },
+          {
+            "icon": "BadgeCheck",
+            "t": "Career ready",
+            "d": "Portfolio building, client management, pricing and a mock interview."
+          }
+        ]
+      },
+      "gallery": {
+        "images": [
+          "/img/course-dm.webp",
+          "/img/course-story.webp"
+        ],
+        "placeholder": "Real Academy photos to be provided"
+      },
+      "cta": {
+        "title": "Ready to board?",
+        "text": "Send us a message to reserve your seat in the next cohort."
+      }
+    },
+    "course": {
+      "enrolCta": "Reserve a seat",
+      "cta": {
+        "title": "Questions about this course?",
+        "text": "Message us and we’ll help you pick the right course for where you are."
+      }
+    },
+    "cyber": {
+      "hero": {
+        "badge": "In development",
+        "title": "Marqetise Cybersecurity",
+        "text": "A developing business unit focused on building competence and validating demand for digital safety, cybersecurity awareness and, in later stages, appropriate governance, risk and compliance support.",
+        "note": "Cybersecurity is being developed progressively, with services introduced only when the necessary knowledge, experience, demand and delivery capacity have been established.",
+        "image": "/img/cyber.webp"
+      },
+      "stages": {
+        "eyebrow": "How it’s being built",
+        "title": "Progressively, and honestly.",
+        "items": [
+          {
+            "icon": "BookOpen",
+            "t": "Building competence",
+            "d": "Developing the knowledge and experience needed to deliver responsibly.",
+            "s": "Now"
+          },
+          {
+            "icon": "Radar",
+            "t": "Validating demand",
+            "d": "Understanding what businesses and individuals need around digital safety and cybersecurity awareness.",
+            "s": "Now"
+          },
+          {
+            "icon": "ShieldCheck",
+            "t": "Governance, risk & compliance",
+            "d": "Appropriate GRC support — introduced in later stages, only when demand and delivery capacity are established.",
+            "s": "Later"
+          }
+        ]
+      },
+      "waitlist": {
+        "title": "Join the waitlist",
+        "text": "Be the first to hear when awareness sessions and services open.",
+        "button": "Notify me"
+      }
+    },
+    "contact": {
+      "hero": {
+        "eyebrow": "Contact",
+        "title": "Let’s plot your route.",
+        "text": "Tell us about your brand, your goals or the course you’re interested in. We’ll get back to you."
+      },
+      "form": {
+        "interests": [
+          "Digital Growth",
+          "Academy",
+          "Cybersecurity",
+          "Workshop"
+        ],
+        "button": "Send message",
+        "note": "Your message is saved for the Marqetise team. This form does not send email by itself."
+      },
+      "map": {
+        "label": "Map — location to be provided"
+      }
+    }
+  }
+}

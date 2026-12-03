@@ -1,0 +1,30 @@
+# Marqetise API front controller (Apache on shared hosting).
+# Requests that are not real files are handed to index.php.
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # Never serve configuration or PHP source as static files.
+  RewriteRule ^config(\.example)?\.php$ - [F,L]
+  RewriteRule ^src/ - [F,L]
+  RewriteRule ^dev-router\.php$ - [F,L]
+
+  # Real files (uploaded images) are served directly.
+  RewriteCond %{REQUEST_FILENAME} -f
+  RewriteRule ^ - [L]
+
+  RewriteRule ^ index.php [QSA,L]
+</IfModule>
+
+# Block script execution if a request lands on a PHP file that is not the front controller.
+<FilesMatch "^(config\.php|config\.example\.php|dev-router\.php)$">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+</FilesMatch>
+
+<IfModule mod_headers.c>
+  Header set X-Content-Type-Options "nosniff"
+  Header set Referrer-Policy "same-origin"
+  Header set X-Frame-Options "SAMEORIGIN"
+</IfModule>

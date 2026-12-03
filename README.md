@@ -1,1 +1,134 @@
-# marquitese-webapp-ui
+# Marqetise
+
+Public site and admin studio for Marqetise (Digital Growth, Academy, Cybersecurity). The same React app runs in two modes:
+
+| Mode | When | Data |
+| --- | --- | --- |
+| **Demo** (default) | `npm run dev`, `npm run build`, Vercel, GitHub Pages | Seeded copy kept in the browser. No database. |
+| **Production** | `npm run build:production` plus the `api/` folder | PHP 8 + MySQL on the host (InterServer shared hosting). |
+
+Brand colours stay `#113DA5` and `#F36409`. Placeholder lines such as “[email address — to be provided]” are intentional until the client fills them in the admin.
+
+## Demo admin
+
+Shown on the sign-in screen as well:
+
+- Email: `james@marqetise.example`
+- Password: `demo-password`
+
+Edits, uploads and form submissions stay in that browser until you press **Reset** on the “Demo mode — data resets” badge (or Settings → Data). Publishing updates the public site in the same browser, including another tab.
+
+## Local demo
+
+```bash
+npm install
+npm run dev
+```
+
+- Site: http://localhost:5173/
+- Admin: http://localhost:5173/admin.html
+
+```bash
+npm run build      # static demo → dist/
+npm run preview    # serves dist/
+```
+
+`dist/` is the folder to upload or to deploy. It does not talk to a database.
+
+## Checks
+
+```bash
+npm test           # in-memory demo API (login, inbox, publish, course price, upload)
+npm run lint
+npm run typecheck  # src/api (the shared data layer)
+```
+
+## Production API (PHP + MySQL)
+
+Plain PHP 8, PDO, no framework. Apache rewrites in `api/.htaccess` send `/api/...` to `api/index.php`.
+
+Copy `api/config.example.php` to `api/config.php` and set the database user. `config.php` is gitignored.
+
+Useful routes:
+
+- `GET /api/content` — published site (public)
+- `GET|PUT /api/content/draft`, `POST /api/content/publish`, `POST /api/content/discard`, `POST /api/content/reset`
+- `GET|POST /api/services`, `GET|PUT|DELETE /api/services/{slug}`
+- `GET|POST /api/courses`, `GET|PUT|DELETE /api/courses/{slug}`, cohort sub-routes
+- `GET|POST /api/team`, `/api/testimonials`, `/api/case-studies` and `PUT|DELETE` by id
+- `POST /api/media/upload` (JPEG, PNG, WebP, GIF, 5 MB, saved in `api/uploads/`)
+- `POST /api/submissions` (public contact + waitlist), `GET|PATCH|DELETE` for the inbox
+- `POST /api/auth/login`, `POST /api/auth/logout`, `GET /api/auth/me`, `POST /api/auth/password`
+- `GET|POST /api/users`, `GET /api/roles`
+
+Mutating requests need the `X-CSRF-Token` from `GET /api/auth/csrf` and the session cookie. Passwords use `password_hash`. Roles: Owner, Admin, Editor, Viewer.
+
+Schema: `database/schema.sql`. Seed (pages, services, curriculum, cohorts, team, testimonials, case studies, media, settings, sample inbox, roles, first admin): `database/seed.sql`. Regenerate after copy changes with `npm run seed`.
+
+### Run the API on this machine
+
+```bash
+mysql -u root -e "CREATE DATABASE marqetise CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;"
+mysql marqetise < database/schema.sql
+mysql marqetise < database/seed.sql
+cp api/config.example.php api/config.php   # then set host, name, user, pass
+php -S 127.0.0.1:8099 -t api api/dev-router.php
+VITE_DATA_DRIVER=production npm run dev
+```
+
+The Vite dev server proxies `/api` to that PHP process. Sign in with the seeded owner (below), not the demo password.
+
+With the PHP server running, `node scripts/api-smoke.mjs` checks health, CSRF login, a course price, publish, a contact submission, an image upload, and reset.
+
+### Seeded owner (change this after import)
+
+- Email: `james@marqetise.example`
+- Password: `Marqetise-Setup-2026`
+
+Other seeded users are samples and cannot sign in until they have a real password.
+
+## Deploy the static demo (Vercel)
+
+`vercel.json` builds with `npm run build` and publishes `dist/`. No environment variables are required. The hash router does not need a catch-all rewrite; `/admin` is rewritten to `admin.html`.
+
+Connect the GitHub repo in Vercel and deploy. Do not set `VITE_DATA_DRIVER=production` on Vercel — that build expects the PHP API on the same host.
+
+GitHub Pages is optional. In the repo, **Settings → Pages → Source: GitHub Actions**, then run the **Demo on GitHub Pages** workflow by hand (`.github/workflows/pages.yml`). It is not required for Vercel.
+
+## Deploy on InterServer (cPanel, PHP 8, MySQL)
+
+The live site is static files plus the `api` folder. There is no Node process on the server.
+
+1. In cPanel → **MySQL Databases**, create a database and a user, and add the user to the database with all privileges. Note the names cPanel prefixes, for example `account_marqetise`.
+2. Open **phpMyAdmin**, select that database, and import `database/schema.sql`, then `database/seed.sql`.
+3. On your computer, build the production frontend:
+
+   ```bash
+   npm install
+   npm run build:production
+   ```
+
+   Output is `dist/`.
+4. In cPanel **File Manager** (or FTP), open `public_html` (or the subdomain folder).
+5. Upload **the contents** of `dist/` so `index.html` and `admin.html` sit in that folder (`img/`, `assets/`, `admin-assets/` included).
+6. Upload the repo’s `api` folder so the server has `public_html/api/index.php`. Do not upload `node_modules`.
+7. Copy `api/config.example.php` to `api/config.php` on the server and set `db.host` (usually `localhost`), `db.name`, `db.user` and `db.pass`. Leave `debug` false.
+8. Make `api/uploads` and `api/storage` writable by PHP (permissions `755` or `775`).
+9. Confirm the domain’s PHP version is 8.x (cPanel → **MultiPHP Manager**).
+10. Visit `https://your-domain/admin.html`. Sign in with `james@marqetise.example` / `Marqetise-Setup-2026`, then change the password under **Users & roles**.
+11. Open the public site, send a contact message, and confirm it appears under **Submissions**. Edit a page, press **Publish**, and reload the public page.
+
+Apache must allow `.htaccess` (cPanel does). Requests such as `/api/content` are rewritten to `api/index.php`. Uploaded images are served from `/api/uploads/` and PHP is disabled in that folder.
+
+If the site lives in a subfolder, set `upload_url` in `config.php` to `/subfolder/api/uploads`. The default `VITE_API_BASE=./api` is relative to `index.html`.
+
+## Where the code lives
+
+- `src/pages`, `src/components` — public site (existing design and motion)
+- `src/admin` — studio UI
+- `src/content/content.json` — shipped copy
+- `src/api` — demo store and the client that calls either the demo store or the PHP API
+- `api/` — PHP REST API
+- `database/` — schema, seed, and `content.default.json` used by **Reset**
+
+`VITE_DATA_DRIVER=demo` or `production` is read at build time. The React screens do not change between the two.

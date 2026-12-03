@@ -1,0 +1,13 @@
+node_modules/
+dist/
+.DS_Store
+.env.local
+api/config.php
+api/uploads/*
+!api/uploads/.htaccess
+!api/uploads/.gitkeep
+api/storage/*
+!api/storage/.gitkeep
+*.log
+.playwright/
+test-results/
