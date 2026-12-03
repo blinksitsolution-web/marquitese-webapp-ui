@@ -17,7 +17,7 @@ export default function Footer() {
           <div className="footer-cols">
             <div>
               <h4>Company</h4>
-              <Link to="/about">About</Link><Link to="/services">Services</Link><Link to="/contact">Contact</Link>
+              <Link to="/about">About</Link><Link to="/services">Services</Link><Link to="/book">Book a consultation</Link><Link to="/contact">Contact</Link>
             </div>
             <div>
               <h4>Academy</h4>

@@ -1,3 +1,5 @@
+import { DEFAULT_BOOKING, BOOKING_STATUSES, accraParts, accraToday, dayClosed, normalizeSettings, slotsFor, validateBooking } from '../booking/schedule.js'
+
 // In-browser (or in-memory) stand-in for the PHP API. No network, no database.
 // The whole demo database lives in one storage key so the public site and the admin
 // share drafts, published content and the inbox in the same browser.
@@ -29,6 +31,8 @@ export function createDemoStore(storage, seed) {
       published: clone(seed.defaults),
       draft: clone(seed.defaults),
       submissions: clone(seed.submissions),
+      bookings: clone(seed.bookings || []),
+      bookingSettings: normalizeSettings(seed.bookingSettings || DEFAULT_BOOKING),
       users: seed.users.map((u) => ({ ...clone(u), password: u.you ? DEMO_PASSWORD : '' })),
       activity: clone(seed.activity),
       session,
@@ -38,15 +42,29 @@ export function createDemoStore(storage, seed) {
   }
 
   function load() {
+    let db = null
     try {
       const raw = storage.getItem(DEMO_DB_KEY)
       if (raw) {
-        const db = JSON.parse(raw)
-        if (db && db.draft && db.published && Array.isArray(db.submissions) && Array.isArray(db.users)) return db
+        const parsed = JSON.parse(raw)
+        if (parsed && parsed.draft && parsed.published && Array.isArray(parsed.submissions) && Array.isArray(parsed.users)) db = parsed
       }
     } catch { /* start fresh */ }
-    const db = blank()
-    save(db)
+    if (!db) {
+      db = blank()
+      save(db)
+      return db
+    }
+    let dirty = false
+    if (!Array.isArray(db.bookings)) {
+      db.bookings = clone(seed.bookings || [])
+      dirty = true
+    }
+    if (!db.bookingSettings) {
+      db.bookingSettings = normalizeSettings(seed.bookingSettings || DEFAULT_BOOKING)
+      dirty = true
+    }
+    if (dirty) save(db)
     return db
   }
 
@@ -94,6 +112,30 @@ export function createDemoStore(storage, seed) {
     if (!perms.includes(perm)) fail(403, 'You do not have permission to do that.')
     if (u.role === 'Viewer') fail(403, 'This role is read-only.')
     return u
+  }
+
+  function shapeBooking(b) {
+    return {
+      id: b.id,
+      serviceSlug: b.serviceSlug,
+      serviceTitle: b.serviceTitle,
+      date: b.date,
+      time: b.time,
+      duration: b.duration,
+      name: b.name,
+      email: b.email,
+      phone: b.phone || '',
+      message: b.message || '',
+      status: b.status,
+      createdAt: b.createdAt,
+      demo: !!b.demo,
+    }
+  }
+
+  function takenTimes(db, date, exceptId) {
+    return db.bookings
+      .filter((b) => b.date === date && b.status !== 'cancelled' && String(b.id) !== String(exceptId || ''))
+      .map((b) => b.time)
   }
 
   function shapeSubmission(s) {
@@ -166,6 +208,8 @@ export function createDemoStore(storage, seed) {
         draft: clone(db.draft),
         published: clone(db.published),
         submissions: db.submissions.map(shapeSubmission),
+        bookings: db.bookings.map(shapeBooking),
+        bookingSettings: normalizeSettings(db.bookingSettings),
         users: db.users.map((x) => publicUser(x, u?.id)),
         activity: clone(db.activity),
         publishedAt: db.publishedAt,
@@ -203,7 +247,7 @@ export function createDemoStore(storage, seed) {
       next.activity.unshift({ id: 'a' + Date.now(), at: new Date().toISOString(), who: u.name, action: 'Reset', target: 'Content restored to the original Marqetise copy' })
       save(next)
       const boot = this.bootstrap()
-      return { content: boot.draft, publishedAt: boot.publishedAt, submissions: boot.submissions, users: boot.users, activity: boot.activity }
+      return { content: boot.draft, publishedAt: boot.publishedAt, submissions: boot.submissions, bookings: boot.bookings, bookingSettings: boot.bookingSettings, users: boot.users, activity: boot.activity }
     },
     listSubmissions() {
       const db = load()
@@ -346,6 +390,72 @@ export function createDemoStore(storage, seed) {
       const course = list.find((c) => c.slug === slug)
       if (!course) fail(404, 'Course not found.')
       return { course: clone(course) }
+    },
+    bookingSettings() {
+      return { settings: normalizeSettings(load().bookingSettings) }
+    },
+    updateBookingSettings(input) {
+      const db = load()
+      requirePerm(db, 'settings')
+      db.bookingSettings = normalizeSettings(input)
+      save(db)
+      return { settings: normalizeSettings(db.bookingSettings) }
+    },
+    availability(date) {
+      const db = load()
+      const settings = normalizeSettings(db.bookingSettings)
+      const day = String(date || '')
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(day)) fail(422, 'Choose a date.')
+      const taken = new Set(takenTimes(db, day))
+      const today = accraToday()
+      const nowTime = accraParts().time
+      const closed = day < today || dayClosed(day, settings)
+      const slots = slotsFor(settings).map((time) => {
+        let reason = ''
+        if (day < today) reason = 'That date has passed.'
+        else if (settings.blockedDates.includes(day)) reason = 'That date is blocked.'
+        else if (dayClosed(day, settings)) reason = 'That day is closed.'
+        else if (day === today && time <= nowTime) reason = 'That time has passed.'
+        else if (taken.has(time)) reason = 'That time is already booked.'
+        return { time, available: !reason, reason }
+      })
+      return { settings, date: day, closed, slots }
+    },
+    listBookings() {
+      const db = load()
+      requireUser(db)
+      if (!permsFor(currentUser(db).role).includes('submissions')) fail(403, 'You do not have permission to do that.')
+      return { bookings: db.bookings.map(shapeBooking) }
+    },
+    createBooking(body) {
+      const db = load()
+      const date = String(body?.date || '')
+      const checked = validateBooking(body, db.bookingSettings, db.published.services || [], takenTimes(db, date))
+      if (checked.error) fail(checked.status || 422, checked.error)
+      const row = {
+        id: 'b' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+        ...checked.value,
+        status: 'pending',
+        createdAt: new Date().toISOString(),
+        demo: false,
+      }
+      db.bookings.unshift(row)
+      save(db)
+      return { booking: shapeBooking(row) }
+    },
+    updateBooking(id, patch) {
+      const db = load()
+      requirePerm(db, 'submissions')
+      const row = db.bookings.find((b) => String(b.id) === String(id))
+      if (!row) fail(404, 'Booking not found.')
+      const status = patch?.status
+      if (!BOOKING_STATUSES.includes(status)) fail(422, 'Unknown status.')
+      if (status !== 'cancelled' && takenTimes(db, row.date, row.id).includes(row.time)) {
+        fail(409, 'That time is already booked.')
+      }
+      row.status = status
+      save(db)
+      return { booking: shapeBooking(row) }
     },
     uploadMedia(file) {
       const db = load()

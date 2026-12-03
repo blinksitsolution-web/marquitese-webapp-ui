@@ -5,11 +5,12 @@ import { Icon, ease } from './motion.jsx'
 import { Btn } from './Buttons.jsx'
 
 import { useContent } from '../content/store.js'
+import { consultationPath } from '../booking/schedule.js'
 
 export default function Nav() {
   const s = useContent().settings
   const links = (s.nav || []).filter((l) => l.visible !== false)
-  const cta = s.navCta || { label: 'Book a consultation', to: '/contact' }
+  const cta = s.navCta || { label: 'Book a consultation', to: '/book' }
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
   const { pathname } = useLocation()
@@ -35,7 +36,7 @@ export default function Nav() {
             </NavLink>
           ))}
         </nav>
-        <div className="nav-cta"><Btn to={cta.to} variant="primary">{cta.label}</Btn></div>
+        <div className="nav-cta"><Btn to={consultationPath(cta)} variant="primary">{cta.label}</Btn></div>
         <button className="nav-burger" aria-label={open ? 'Close menu' : 'Open menu'} aria-expanded={open} onClick={() => setOpen(!open)}>
           <Icon name={open ? 'X' : 'Menu'} size={22} />
         </button>
@@ -51,7 +52,7 @@ export default function Nav() {
                 </motion.div>
               ))}
             </nav>
-            <div className="mnav-foot"><Btn to={cta.to}>{cta.label}</Btn></div>
+            <div className="mnav-foot"><Btn to={consultationPath(cta)}>{cta.label}</Btn></div>
           </motion.div>
         )}
       </AnimatePresence>

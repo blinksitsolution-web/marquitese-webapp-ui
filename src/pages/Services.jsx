@@ -51,7 +51,7 @@ export default function Services() {
                       <Reveal as="li" key={j} delay={0.1 + j * 0.05}><Icon name="Check" size={16} />{it}</Reveal>
                     ))}
                   </ul>
-                  <Reveal delay={0.2}><Btn to="/contact" variant="ghost">{p.detailCta}</Btn></Reveal>
+                  <Reveal delay={0.2}><Btn to={`/book?service=${encodeURIComponent(s.slug)}`} variant="ghost">{p.detailCta}</Btn></Reveal>
                 </div>
               </article>
             ))}

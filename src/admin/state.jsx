@@ -36,6 +36,8 @@ export function AdminProvider({ children }) {
   const [draft, setDraft] = useState(() => demoBoot?.draft || DEFAULTS)
   const [activity, setActivity] = useState(() => demoBoot?.activity || [])
   const [subs, setSubsState] = useState(() => demoBoot?.submissions || [])
+  const [bookings, setBookingsState] = useState(() => demoBoot?.bookings || [])
+  const [bookingSettings, setBookingSettingsState] = useState(() => demoBoot?.bookingSettings || null)
   const [users, setUsersState] = useState(() => demoBoot?.users || [])
   const [session, setSession] = useState(() => demoBoot?.session || null)
   const [theme, setTheme] = useState(() => (typeof localStorage !== 'undefined' && localStorage.getItem(THEME_KEY)) || 'light')
@@ -66,6 +68,8 @@ export function AdminProvider({ children }) {
       setPublished(bundle.published || bundle.draft)
     }
     if (bundle.submissions) setSubsState(bundle.submissions)
+    if (Array.isArray(bundle.bookings)) setBookingsState(bundle.bookings)
+    if (bundle.bookingSettings) setBookingSettingsState(bundle.bookingSettings)
     if (bundle.users) setUsersState(bundle.users)
     if (bundle.activity) setActivity(bundle.activity)
     if ('publishedAt' in bundle) setPublishedAt(bundle.publishedAt)
@@ -117,6 +121,8 @@ export function AdminProvider({ children }) {
         const db = JSON.parse(e.newValue)
         mute.current = true
         if (Array.isArray(db.submissions)) setSubsState(db.submissions)
+        if (Array.isArray(db.bookings)) setBookingsState(db.bookings)
+        if (db.bookingSettings) setBookingSettingsState(db.bookingSettings)
         mute.current = false
       } catch { /* ignore */ }
     }
@@ -253,11 +259,22 @@ export function AdminProvider({ children }) {
     await api.changePassword(current, next)
     toast('Password updated.')
   }
+  const setBookingStatus = async (id, status) => {
+    const res = await api.updateBooking(id, { status })
+    setBookingsState((list) => list.map((b) => (String(b.id) === String(id) ? res.booking : b)))
+    return res.booking
+  }
+  const saveBookingSettings = async (next) => {
+    const res = await api.updateBookingSettings(next)
+    setBookingSettingsState(res.settings)
+    toast('Booking calendar updated.')
+    return res.settings
+  }
 
   const pending = useMemo(() => countDiff(draft, published), [draft, published])
   const value = {
     draft, published, update, publish, discard, resetAll, pending, activity, log,
-    subs, setSubs, users, setUsers, session, login, logout, changePassword,
+    subs, setSubs, bookings, setBookingStatus, bookingSettings, saveBookingSettings, users, setUsers, session, login, logout, changePassword,
     theme, setTheme, toast, toasts, publishedAt, booting,
   }
   if (booting) {

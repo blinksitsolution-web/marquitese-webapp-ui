@@ -10,6 +10,7 @@ import Academy from './pages/Academy.jsx'
 import Course from './pages/Course.jsx'
 import Cyber from './pages/Cyber.jsx'
 import Contact from './pages/Contact.jsx'
+import Book from './pages/Book.jsx'
 import NotFound from './pages/NotFound.jsx'
 import { useContent, isPreview } from './content/store.js'
 import DemoBadge from './components/DemoBadge.jsx'
@@ -67,6 +68,7 @@ export default function App() {
           <Route path="/academy/:slug" element={<Course />} />
           <Route path="/cybersecurity" element={<Cyber />} />
           <Route path="/contact" element={<Contact />} />
+          <Route path="/book" element={<Book />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </AnimatePresence>

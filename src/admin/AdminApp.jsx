@@ -12,6 +12,7 @@ import Team from './screens/Team.jsx'
 import Cases from './screens/Cases.jsx'
 import Media from './screens/Media.jsx'
 import Submissions from './screens/Submissions.jsx'
+import Bookings from './screens/Bookings.jsx'
 import Settings from './screens/Settings.jsx'
 import Users from './screens/Users.jsx'
 
@@ -31,6 +32,7 @@ function Guard() {
         <Route path="case-studies" element={<Cases />} />
         <Route path="media" element={<Media />} />
         <Route path="submissions" element={<Submissions />} />
+        <Route path="bookings" element={<Bookings />} />
         <Route path="settings" element={<Settings />} />
         <Route path="users" element={<Users />} />
         <Route path="*" element={<Navigate to="/admin" replace />} />

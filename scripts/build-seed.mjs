@@ -30,6 +30,7 @@ out('SET NAMES utf8mb4;')
 out("SET time_zone = '+00:00';")
 out('SET FOREIGN_KEY_CHECKS = 0;')
 for (const t of [
+  'bookings', 'booking_settings',
   'activity_log', 'submissions', 'curriculum_items', 'curriculum_modules', 'cohorts', 'courses',
   'service_items', 'services', 'page_sections', 'pages', 'media_assets', 'case_studies',
   'testimonials', 'team_members', 'core_values', 'timeline_events', 'business_units',
@@ -149,6 +150,9 @@ out(DEMO_SUBMISSIONS.map((s) => `  (${q(s.type)}, ${q(s.name)}, ${q(s.email)}, $
 out('')
 out('INSERT INTO activity_log (actor, action, target, created_at) VALUES')
 out(SEED_ACTIVITY.map((a) => `  (${q(a.who)}, ${q(a.action)}, ${q(a.target)}, ${mysqlDate(a.at)})`).join(',\n') + ';')
+out('')
+out("INSERT INTO booking_settings (id, timezone, slot_minutes, day_start, day_end, working_days, service_slugs, blocked_dates) VALUES")
+out("  (1, 'Africa/Accra', 30, '09:00:00', '17:00:00', '[1,2,3,4,5,6]', '[]', '[]');")
 out('')
 
 writeFileSync(join(root, 'database/seed.sql'), lines.join('\n') + '\n')

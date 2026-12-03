@@ -58,12 +58,16 @@ Useful routes:
 - `GET|POST /api/team`, `/api/testimonials`, `/api/case-studies` and `PUT|DELETE` by id
 - `POST /api/media/upload` (JPEG, PNG, WebP, GIF, 5 MB, saved in `api/uploads/`)
 - `POST /api/submissions` (public contact + waitlist), `GET|PATCH|DELETE` for the inbox
+- `GET /api/booking/settings`, `GET /api/booking/availability?date=YYYY-MM-DD`, `POST /api/bookings` (public, CSRF, rate limited)
+- `GET /api/bookings`, `PATCH /api/bookings/{id}` (admin), `PUT /api/booking/settings` (owner or admin)
 - `POST /api/auth/login`, `POST /api/auth/logout`, `GET /api/auth/me`, `POST /api/auth/password`
 - `GET|POST /api/users`, `GET /api/roles`
 
 Mutating requests need the `X-CSRF-Token` from `GET /api/auth/csrf` and the session cookie. Passwords use `password_hash`. Roles: Owner, Admin, Editor, Viewer.
 
-Schema: `database/schema.sql`. Seed (pages, services, curriculum, cohorts, team, testimonials, case studies, media, settings, sample inbox, roles, first admin): `database/seed.sql`. Regenerate after copy changes with `npm run seed`.
+Schema: `database/schema.sql` (includes `bookings` and `booking_settings`). Seed (pages, services, curriculum, cohorts, team, testimonials, case studies, media, settings, sample inbox, roles, first admin, default booking calendar): `database/seed.sql`. Regenerate after copy changes with `npm run seed`.
+
+Already imported an older schema? Do not re-import `seed.sql` (it wipes the site). In phpMyAdmin, import `database/migrate-bookings.sql` once. That adds the bookings tables and the default calendar: Monday–Saturday, 09:00–17:00 Africa/Accra, 30-minute slots, Sunday closed. Change those under Admin → Bookings.
 
 ### Run the API on this machine
 

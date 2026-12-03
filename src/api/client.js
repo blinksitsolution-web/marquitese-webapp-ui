@@ -76,16 +76,20 @@ export const api = {
       return { session: null, draft: null, published: null, submissions: [], users: [], activity: [], publishedAt: null }
     }
     const draft = await http('GET', '/content/draft')
-    const [submissions, users, activity] = await Promise.all([
+    const [submissions, users, activity, bookings, bookingSettings] = await Promise.all([
       http('GET', '/submissions').catch((e) => (e.status === 403 ? { submissions: [] } : Promise.reject(e))),
       http('GET', '/users').catch((e) => (e.status === 403 ? { users: [] } : Promise.reject(e))),
       http('GET', '/activity').catch(() => ({ activity: [] })),
+      http('GET', '/bookings').catch((e) => (e.status === 403 ? { bookings: [] } : Promise.reject(e))),
+      http('GET', '/booking/settings').catch(() => ({ settings: null })),
     ])
     return {
       session: me.user,
       draft: draft.content,
       published: draft.published,
       submissions: submissions.submissions || [],
+      bookings: bookings.bookings || [],
+      bookingSettings: bookingSettings.settings,
       users: users.users || [],
       activity: activity.activity || [],
       publishedAt: draft.publishedAt,
@@ -151,6 +155,29 @@ export const api = {
     if (isDemoMode()) return demo.logActivity(entry)
     await ensureCsrf()
     return http('POST', '/activity', { body: entry })
+  },
+  async getBookingSettings() {
+    if (isDemoMode()) return demo.bookingSettings()
+    return http('GET', '/booking/settings')
+  },
+  async getAvailability(date) {
+    if (isDemoMode()) return demo.availability(date)
+    return http('GET', '/booking/availability?date=' + encodeURIComponent(date))
+  },
+  async createBooking(body) {
+    if (isDemoMode()) return demo.createBooking(body)
+    await ensureCsrf()
+    return http('POST', '/bookings', { body })
+  },
+  async updateBooking(id, patch) {
+    if (isDemoMode()) return demo.updateBooking(id, patch)
+    await ensureCsrf()
+    return http('PATCH', '/bookings/' + encodeURIComponent(id), { body: patch })
+  },
+  async updateBookingSettings(settings) {
+    if (isDemoMode()) return demo.updateBookingSettings(settings)
+    await ensureCsrf()
+    return http('PUT', '/booking/settings', { body: settings })
   },
   async uploadMedia(blob, name) {
     if (isDemoMode()) {

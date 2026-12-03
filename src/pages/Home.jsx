@@ -8,6 +8,7 @@ import PlaneCursor from '../components/PlaneCursor.jsx'
 import Ticket from '../components/Ticket.jsx'
 import Cta from '../components/Cta.jsx'
 import { useContent, img } from '../content/store.js'
+import { consultationPath } from '../booking/schedule.js'
 
 function Hero({ h }) {
   const ref = useRef(null)
@@ -30,7 +31,7 @@ function Hero({ h }) {
         <Words text={h.title} className="hero-title" delay={0.2} accentLast />
         <Reveal delay={0.7}><p className="hero-sub">{h.text}</p></Reveal>
         <Reveal delay={0.85} className="hero-btns">
-          {h.cta1?.label && <Btn to={h.cta1.to}>{h.cta1.label}</Btn>}
+          {h.cta1?.label && <Btn to={consultationPath(h.cta1)}>{h.cta1.label}</Btn>}
           {h.cta2?.label && <Btn to={h.cta2.to} variant="glass" icon="GraduationCap">{h.cta2.label}</Btn>}
         </Reveal>
       </motion.div>

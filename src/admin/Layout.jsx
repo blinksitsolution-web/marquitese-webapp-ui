@@ -16,7 +16,10 @@ export const NAV = [
     { to: '/admin/case-studies', label: 'Case studies', icon: 'BriefcaseBusiness' },
     { to: '/admin/media', label: 'Media library', icon: 'Images' },
   ] },
-  { group: 'Engage', items: [{ to: '/admin/submissions', label: 'Submissions', icon: 'Inbox', badge: 'subs' }] },
+  { group: 'Engage', items: [
+    { to: '/admin/submissions', label: 'Submissions', icon: 'Inbox', badge: 'subs' },
+    { to: '/admin/bookings', label: 'Bookings', icon: 'CalendarDays', badge: 'bookings' },
+  ] },
   { group: 'Settings', items: [
     { to: '/admin/settings', label: 'Site settings', icon: 'Settings' },
     { to: '/admin/users', label: 'Users & roles', icon: 'ShieldCheck' },
@@ -24,8 +27,9 @@ export const NAV = [
 ]
 
 function Sidebar({ onNav }) {
-  const { theme, subs, session, logout, draft } = useAdmin()
+  const { theme, subs, bookings, session, logout, draft } = useAdmin()
   const newCount = subs.filter((s) => s.status === 'New').length
+  const pendingBookings = (bookings || []).filter((b) => b.status === 'pending').length
   const kb = Math.round(JSON.stringify(draft).length / 1024)
   return (
     <aside className="a-side">
@@ -42,7 +46,8 @@ function Sidebar({ onNav }) {
                 {({ isActive }) => (<>
                   {isActive && <motion.span layoutId="navpill" className="a-nav-pill" transition={{ type: 'spring', stiffness: 500, damping: 40 }} />}
                   <Ic n={it.icon} size={18} /><span>{it.label}</span>
-                  {it.badge && newCount > 0 && <em>{newCount}</em>}
+                  {it.badge === 'subs' && newCount > 0 && <em>{newCount}</em>}
+                  {it.badge === 'bookings' && pendingBookings > 0 && <em>{pendingBookings}</em>}
                 </>)}
               </NavLink>
             ))}
@@ -105,7 +110,7 @@ function Topbar({ onMenu }) {
     window.addEventListener('keydown', k); return () => window.removeEventListener('keydown', k)
   }, [])
   const crumbs = loc.pathname.split('/').filter(Boolean).slice(1)
-  const label = (s) => ({ pages: 'Pages', services: 'Services', academy: 'Academy', team: 'Team & testimonials', 'case-studies': 'Case studies', media: 'Media library', submissions: 'Submissions', settings: 'Site settings', users: 'Users & roles' }[s] || s.replace(/-/g, ' '))
+  const label = (s) => ({ pages: 'Pages', services: 'Services', academy: 'Academy', team: 'Team & testimonials', 'case-studies': 'Case studies', media: 'Media library', submissions: 'Submissions', bookings: 'Bookings', settings: 'Site settings', users: 'Users & roles' }[s] || s.replace(/-/g, ' '))
   const newCount = subs.filter((s) => s.status === 'New').length
   return (
     <header className="a-top">

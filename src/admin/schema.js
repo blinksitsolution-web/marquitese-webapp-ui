@@ -11,7 +11,7 @@ const cta = (base) => ({ id: 'cta', label: 'Call to action', icon: 'Megaphone', 
 
 export const ROUTES = [
   { to: '/', label: 'Home' }, { to: '/about', label: 'About' }, { to: '/services', label: 'Services' }, { to: '/academy', label: 'Academy' },
-  { to: '/cybersecurity', label: 'Cybersecurity' }, { to: '/contact', label: 'Contact' },
+  { to: '/cybersecurity', label: 'Cybersecurity' }, { to: '/book', label: 'Book a consultation' }, { to: '/contact', label: 'Contact' },
 ]
 
 export function getPages(c) {

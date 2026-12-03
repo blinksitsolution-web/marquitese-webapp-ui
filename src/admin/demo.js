@@ -1,5 +1,18 @@
 // Demo data for the admin UI only (clearly labelled "Demo data" in the interface).
+import { addDays, DEFAULT_BOOKING, nextOpenDate, weekdayIndex } from '../booking/schedule.js'
+
 const iso = (daysAgo, h = 10, m = 0) => { const d = new Date(); d.setDate(d.getDate() - daysAgo); d.setHours(h, m, 0, 0); return d.toISOString() }
+
+function sampleDay(offsetWeeks, weekday) {
+  let isoDate = nextOpenDate(DEFAULT_BOOKING)
+  while (weekdayIndex(isoDate) !== weekday) isoDate = addDays(isoDate, 1)
+  return addDays(isoDate, offsetWeeks * 7)
+}
+
+export const DEMO_BOOKINGS = [
+  { id: 'b1', demo: true, serviceSlug: 'social', serviceTitle: 'Social media strategy and management', date: sampleDay(0, 2), time: '10:00', duration: 30, status: 'pending', name: 'Ama Mensah', email: 'ama.mensah@example.com', phone: '+233 20 000 0001', message: 'Sample booking for a content-planning conversation.', createdAt: iso(0, 9, 5) },
+  { id: 'b2', demo: true, serviceSlug: 'brand', serviceTitle: 'Brand strategy and identity', date: sampleDay(0, 4), time: '14:00', duration: 30, status: 'confirmed', name: 'Kwame Boateng', email: 'kwame.b@example.com', phone: '+233 24 000 0002', message: 'Sample booking. This slot stays taken until it is cancelled.', createdAt: iso(1, 11, 20) },
+]
 
 export const DEMO_SUBMISSIONS = [
   { id: 'd1', demo: true, type: 'contact', date: iso(0, 9, 12), status: 'New', name: 'Ama Mensah', email: 'ama.mensah@example.com', phone: '+233 20 000 0001', company: 'Mensah Bakes', interest: 'Digital Growth', message: 'Hi, we run a small bakery in Osu and want help planning our Instagram and TikTok content for the festive season. Could we book a consultation next week?' },

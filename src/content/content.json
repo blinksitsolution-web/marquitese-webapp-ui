@@ -85,7 +85,7 @@
     ],
     "navCta": {
       "label": "Book a consultation",
-      "to": "/contact"
+      "to": "/book"
     },
     "footerNote": "Images marked “Illustrative” are AI-generated and do not depict Marqetise staff or clients."
   },
@@ -714,7 +714,7 @@
         "image": "/img/hero.webp",
         "cta1": {
           "label": "Book a consultation",
-          "to": "/contact"
+          "to": "/book"
         },
         "cta2": {
           "label": "Explore the Academy",

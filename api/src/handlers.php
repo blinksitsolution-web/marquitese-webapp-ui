@@ -359,6 +359,8 @@ function handle_request(PDO $pdo, array $config): void
         }
     }
 
+    booking_handle($pdo, $method, $path);
+
     if ($path === '/submissions' && $method === 'GET') {
         Auth::requireRead($pdo, 'submissions');
         Response::ok(['submissions' => list_submissions($pdo)]);

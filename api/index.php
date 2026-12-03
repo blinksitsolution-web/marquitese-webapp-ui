@@ -10,6 +10,7 @@ require __DIR__ . '/src/Response.php';
 require __DIR__ . '/src/bootstrap.php';
 require __DIR__ . '/src/Auth.php';
 require __DIR__ . '/src/ContentStore.php';
+require __DIR__ . '/src/Bookings.php';
 require __DIR__ . '/src/handlers.php';
 
 $config = null;

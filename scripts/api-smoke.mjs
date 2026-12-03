@@ -1,3 +1,5 @@
+import { addDays, nextOpenDate, weekdayIndex } from '../src/booking/schedule.js'
+
 const base = process.env.API_URL || 'http://127.0.0.1:8099'
 let jar = new Map()
 
@@ -95,5 +97,28 @@ if (restored.data.content.courses[0].price !== 'GHS 1,200') throw new Error('res
 const svc = await req('POST', '/services', { csrf, body: { title: 'Smoke service', blurb: 'Temporary', items: ['One'] } })
 if (svc.data.service.slug !== 'smoke-service') throw new Error('service slug')
 await req('DELETE', '/services/smoke-service', { csrf })
+
+const day = nextOpenDate()
+const open = await req('GET', '/booking/availability?date=' + day)
+if (open.data.settings.timezone !== 'Africa/Accra') throw new Error('timezone')
+if (!open.data.slots.some((s) => s.time === '11:00' && s.available)) throw new Error('11:00 should be free')
+const noToken = await req('POST', '/bookings', { body: { service: 'social', date: day, time: '11:00', name: 'API Visitor', email: 'api@example.com', phone: '+233 20 000 0100' }, csrf: '', ok: false })
+if (noToken.status !== 403) throw new Error('booking csrf ' + noToken.status)
+const booked = await req('POST', '/bookings', { csrf, body: { service: 'social', date: day, time: '11:00', name: 'API Visitor', email: 'api@example.com', phone: '+233 20 000 0100', message: 'Smoke booking' } })
+if (booked.data.booking.status !== 'pending' || booked.data.booking.serviceTitle !== 'Social media strategy and management') throw new Error('booking create')
+const clash = await req('POST', '/bookings', { csrf, body: { service: 'brand', date: day, time: '11:00', name: 'API Visitor', email: 'api@example.com', phone: '+233 20 000 0100' }, ok: false })
+if (clash.status !== 409) throw new Error('expected 409, got ' + clash.status)
+let sunday = day
+while (weekdayIndex(sunday) !== 0) sunday = addDays(sunday, 1)
+const shut = await req('POST', '/bookings', { csrf, body: { service: 'social', date: sunday, time: '11:00', name: 'API Visitor', email: 'api@example.com', phone: '1' }, ok: false })
+if (shut.status !== 422) throw new Error('sunday ' + shut.status)
+const listed = await req('GET', '/bookings')
+if (!listed.data.bookings.some((b) => b.email === 'api@example.com')) throw new Error('booking list')
+await req('PATCH', '/bookings/' + booked.data.booking.id, { csrf, body: { status: 'confirmed' } })
+const taken = await req('GET', '/booking/availability?date=' + day)
+if (taken.data.slots.find((s) => s.time === '11:00').available) throw new Error('confirmed slot still open')
+await req('PATCH', '/bookings/' + booked.data.booking.id, { csrf, body: { status: 'cancelled' } })
+const freed = await req('GET', '/booking/availability?date=' + day)
+if (!freed.data.slots.find((s) => s.time === '11:00').available) throw new Error('cancelled slot still taken')
 
 console.log('api smoke: ok')
