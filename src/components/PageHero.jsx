@@ -1,9 +1,9 @@
 import { Eyebrow, Words, Reveal, Figure, Icon } from './motion.jsx'
 import { motion } from 'framer-motion'
 
-export default function PageHero({ eyebrow, title, text, children, dark = false, visual, chips = [], orbit = false }) {
+export default function PageHero({ eyebrow, title, text, children, dark = false, visual, chips = [], orbit = false, compact = false }) {
   return (
-    <section data-section="hero" className={`phero ${dark ? 'dark' : ''} ${visual || orbit ? 'has-visual' : ''}`}>
+    <section data-section="hero" className={`phero ${dark ? 'dark' : ''} ${compact ? 'compact' : ''} ${visual || orbit ? 'has-visual' : ''}`}>
       <div className="phero-grid" aria-hidden="true" />
       <div className="phero-blob" aria-hidden="true" />
       {visual && (

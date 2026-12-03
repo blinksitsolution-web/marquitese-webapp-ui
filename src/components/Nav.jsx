@@ -16,15 +16,16 @@ export default function Nav() {
   const { pathname } = useLocation()
   const darkTop = ['/', '/cybersecurity'].includes(pathname) || pathname.startsWith('/academy/')
   useEffect(() => {
-    const on = () => setScrolled(window.scrollY > 40)
+    const on = () => setScrolled(window.scrollY > 0)
     on(); window.addEventListener('scroll', on, { passive: true })
     return () => window.removeEventListener('scroll', on)
   }, [])
   useEffect(() => setOpen(false), [pathname])
   useEffect(() => { document.body.style.overflow = open ? 'hidden' : '' }, [open])
   const light = !scrolled && darkTop && !open
+  const solid = scrolled && !open
   return (
-    <header className={`nav ${scrolled ? 'is-scrolled' : ''} ${light ? 'is-light' : ''}`}>
+    <header className={`nav ${scrolled ? 'is-scrolled' : ''} ${light ? 'is-light' : ''} ${solid ? 'is-solid' : ''}`}>
       <div className="nav-inner">
         <Link to="/" className="nav-logo" aria-label="Marqetise home">
           <img src={light || open ? './logo-white.png' : './logo.png'} alt="Marqetise" />

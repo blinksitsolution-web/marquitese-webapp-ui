@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
 import { Page, Reveal, Icon } from '../components/motion.jsx'
@@ -78,6 +78,7 @@ export default function Book() {
   const [err, setErr] = useState('')
   const [done, setDone] = useState(null)
   const [tick, setTick] = useState(0)
+  const skipScroll = useRef(true)
 
   const bookable = useMemo(() => {
     if (!settings?.serviceSlugs?.length) return services
@@ -86,8 +87,31 @@ export default function Book() {
   const chosen = bookable.find((s) => s.slug === service) || services.find((s) => s.slug === service)
 
   useEffect(() => {
-    if (done) document.getElementById('main')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
-  }, [done])
+    if (skipScroll.current) {
+      skipScroll.current = false
+      return undefined
+    }
+    const frame = requestAnimationFrame(() => {
+      const panel = document.getElementById('book-panel')
+      if (!panel) return
+      const header = 92
+      const badge = document.querySelector('.demo-badge')
+      const badgeSpace = badge ? Math.ceil(badge.getBoundingClientRect().height) + 20 : 16
+      const bottomLimit = window.innerHeight - badgeSpace
+      const actions = done ? document.getElementById('book-actions') : null
+      const panelRect = panel.getBoundingClientRect()
+      const focus = actions && panelRect.height > bottomLimit - header ? actions : panel
+      const rect = focus.getBoundingClientRect()
+      let delta = 0
+      if (rect.bottom > bottomLimit) delta = rect.bottom - bottomLimit
+      if (rect.top - delta < header) delta = rect.top - header
+      if (Math.abs(delta) > 4) {
+        const behavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
+        window.scrollTo({ top: Math.max(0, window.scrollY + delta), behavior })
+      }
+    })
+    return () => cancelAnimationFrame(frame)
+  }, [step, done])
 
   useEffect(() => {
     let cancel = false
@@ -144,10 +168,11 @@ export default function Book() {
 
   return (
     <Page>
-      <PageHero orbit eyebrow="Consultation" title="Book a consultation." text="Choose a service, a day and a time. Your request is saved for the Marqetise team. This form does not send email by itself." />
+      <PageHero compact orbit eyebrow="Consultation" title="Book a consultation." text="Choose a service, a day and a time. Your request is saved for the Marqetise team. This form does not send email by itself." />
       <section className="section pt0">
         <div className="container book-grid">
           <Reveal className="contact-form-card book-card">
+            <div id="book-panel">
             {done ? (
               <div className="book-success" role="status">
                 <span className="book-success-ico"><Icon name="CircleCheck" size={28} /></span>
@@ -162,7 +187,7 @@ export default function Book() {
                   {done.message && <div><dt>Note</dt><dd>{done.message}</dd></div>}
                   <div><dt>Status</dt><dd className="book-status pending">Pending</dd></div>
                 </dl>
-                <div className="book-actions">
+                <div className="book-actions" id="book-actions">
                   <Btn onClick={again} icon="Calendar">Book another</Btn>
                   <Btn to="/" variant="ghost" icon="ArrowLeft">Back home</Btn>
                 </div>
@@ -206,7 +231,8 @@ export default function Book() {
                     {step === 2 && (
                       <div>
                         <h2>Pick a time</h2>
-                        <p className="book-lead">{date ? formatDay(date) : 'Choose a date first.'} Times are {settings?.slotMinutes || 30} minutes, Africa/Accra. Taken slots stay disabled.</p>
+                        <p className="book-when">{date ? formatDay(date) : 'Choose a date first.'}</p>
+                        <p className="book-lead">Times are {settings?.slotMinutes || 30} minutes, Africa/Accra. Taken slots stay disabled.</p>
                         <div className="book-times" role="group" aria-label="Available times">
                           {slots.map((s) => (
                             <button type="button" key={s.time} className={`sel-chip ${time === s.time ? 'on' : ''}`} disabled={!s.available} aria-pressed={time === s.time} title={s.reason || ''} onClick={() => { setTime(s.time); setErr(''); setStep(3) }}>
@@ -257,6 +283,7 @@ export default function Book() {
                 {err && step !== 4 && <p className="form-note book-err">{err}</p>}
               </>
             )}
+            </div>
           </Reveal>
           <aside className="book-side">
             <Reveal className="contact-item">

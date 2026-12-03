@@ -16,7 +16,7 @@ Shown on the sign-in screen as well:
 - Email: `james@marqetise.example`
 - Password: `demo-password`
 
-Edits, uploads and form submissions stay in that browser until you press **Reset** on the “Demo mode — data resets” badge (or Settings → Data). Publishing updates the public site in the same browser, including another tab.
+Edits, uploads and form submissions stay in that browser until you open the **Demo** badge and press **Reset** (or Settings → Data). Publishing updates the public site in the same browser, including another tab.
 
 ## Local demo
 
