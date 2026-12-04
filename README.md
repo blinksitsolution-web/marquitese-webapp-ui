@@ -80,16 +80,41 @@ php -S 127.0.0.1:8099 -t api api/dev-router.php
 VITE_DATA_DRIVER=production npm run dev
 ```
 
-The Vite dev server proxies `/api` to that PHP process. Sign in with the seeded owner (below), not the demo password.
+The Vite dev server proxies `/api` to that PHP process. Sign in with the owner you activated below, not the demo password.
 
-With the PHP server running, `node scripts/api-smoke.mjs` checks health, CSRF login, a course price, publish, a contact submission, an image upload, and reset.
+With the PHP server running, `node scripts/api-smoke.mjs` checks health, CSRF login, a course price, publish, a contact submission, an image upload, and reset. It needs the owner credentials from the environment — never from the repo:
 
-### Seeded owner (change this after import)
+```bash
+export SMOKE_EMAIL="james@marqetise.example"
+export SMOKE_PASSWORD="<the owner password you set below>"
+node scripts/api-smoke.mjs
+```
 
-- Email: `james@marqetise.example`
-- Password: `Marqetise-Setup-2026`
+## Set the owner password after import
 
-Other seeded users are samples and cannot sign in until they have a real password.
+`database/seed.sql` ships the owner (`james@marqetise.example`) with an **unusable** password hash, so no secret exists in the repo. After importing the seed, choose your own password and set it with one command (run it on your computer or in cPanel terminal — never store the password in git):
+
+```bash
+php -r "echo password_hash('YOUR-NEW-PASSWORD-HERE', PASSWORD_DEFAULT), PHP_EOL;"
+```
+
+Copy the printed `$2y$…` hash, then update the owner row (phpMyAdmin → SQL, or `mysql`):
+
+```sql
+UPDATE admin_users
+SET password_hash = 'PASTE-THE-HASH-HERE'
+WHERE email = 'james@marqetise.example';
+```
+
+Sign in at `admin.html` with that email and the password you chose, then change it under **Users & roles** whenever you like. If you rebuild the seed and want the hash baked in instead, generate it the same way and run:
+
+```bash
+SEED_OWNER_HASH='$2y$…' npm run seed
+```
+
+### Seeded users
+
+The owner (`james@marqetise.example`) cannot sign in until you set a password — see **Set the owner password after import** above. Other seeded users are samples and also cannot sign in until they have a real password.
 
 ## Deploy the static demo (Vercel)
 
@@ -119,7 +144,7 @@ The live site is static files plus the `api` folder. There is no Node process on
 7. Copy `api/config.example.php` to `api/config.php` on the server and set `db.host` (usually `localhost`), `db.name`, `db.user` and `db.pass`. Leave `debug` false.
 8. Make `api/uploads` and `api/storage` writable by PHP (permissions `755` or `775`).
 9. Confirm the domain’s PHP version is 8.x (cPanel → **MultiPHP Manager**).
-10. Visit `https://your-domain/admin.html`. Sign in with `james@marqetise.example` / `Marqetise-Setup-2026`, then change the password under **Users & roles**.
+10. Visit `https://your-domain/admin.html`. The owner cannot sign in yet — set the password with the command in **Set the owner password after import**, sign in, then change it under **Users & roles** if you want a different one.
 11. Open the public site, send a contact message, and confirm it appears under **Submissions**. Edit a page, press **Publish**, and reload the public page.
 
 Apache must allow `.htaccess` (cPanel does). Requests such as `/api/content` are rewritten to `api/index.php`. Uploaded images are served from `/api/uploads/` and PHP is disabled in that folder.

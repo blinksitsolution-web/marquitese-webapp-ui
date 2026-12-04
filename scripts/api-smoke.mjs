@@ -1,6 +1,15 @@
 import { addDays, nextOpenDate, weekdayIndex } from '../src/booking/schedule.js'
 
 const base = process.env.API_URL || 'http://127.0.0.1:8099'
+const SMOKE_EMAIL = (process.env.SMOKE_EMAIL || '').trim()
+const SMOKE_PASSWORD = process.env.SMOKE_PASSWORD || ''
+if (!SMOKE_EMAIL || !SMOKE_PASSWORD) {
+  console.error('api smoke: SMOKE_EMAIL and SMOKE_PASSWORD are required.')
+  console.error('  export SMOKE_EMAIL="james@marqetise.example"')
+  console.error('  export SMOKE_PASSWORD="<the owner password you set after seeding>"')
+  console.error('  See README "Set the owner password" and "Run the API on this machine".')
+  process.exit(1)
+}
 let jar = new Map()
 
 function store(res) {
@@ -44,14 +53,14 @@ if (course.modules[0].items.length < 4) throw new Error('curriculum')
 if (content.data.content.pages.services.detailCta !== 'Talk to us about this') throw new Error('detailCta')
 if (content.data.content.team.length !== 4) throw new Error('team')
 
-const noCsrf = await req('POST', '/auth/login', { body: { email: 'james@marqetise.example', password: 'x' }, ok: false })
+const noCsrf = await req('POST', '/auth/login', { body: { email: SMOKE_EMAIL, password: 'x' }, ok: false })
 if (noCsrf.status !== 403) throw new Error('expected csrf 403, got ' + noCsrf.status)
 
 const csrf = (await req('GET', '/auth/csrf')).data.token
-const bad = await req('POST', '/auth/login', { body: { email: 'james@marqetise.example', password: 'nope' }, csrf, ok: false })
+const bad = await req('POST', '/auth/login', { body: { email: SMOKE_EMAIL, password: 'nope' }, csrf, ok: false })
 if (bad.status !== 401) throw new Error('expected 401')
 
-const login = await req('POST', '/auth/login', { body: { email: 'james@marqetise.example', password: 'Marqetise-Setup-2026' }, csrf })
+const login = await req('POST', '/auth/login', { body: { email: SMOKE_EMAIL, password: SMOKE_PASSWORD }, csrf })
 if (login.data.user.role !== 'Owner') throw new Error('role')
 
 const priced = await req('PUT', '/courses/digital-marketing-starters-class', { body: { price: 'GHS 999' }, csrf })
@@ -88,7 +97,8 @@ await req('POST', '/content/publish', { csrf })
 const after = await req('GET', '/content')
 if (after.data.content.pages.home.hero.title !== 'API takeoff.') throw new Error('hero publish')
 
-await req('POST', '/auth/password', { csrf, body: { current: 'Marqetise-Setup-2026', next: 'Marqetise-Setup-2026' } })
+// no-op password check (same value) — proves the endpoint works without changing anything
+await req('POST', '/auth/password', { csrf, body: { current: SMOKE_PASSWORD, next: SMOKE_PASSWORD } })
 await req('POST', '/content/reset', { csrf })
 const restored = await req('GET', '/content')
 if (restored.data.content.pages.home.hero.title !== 'Beyond marketing.') throw new Error('reset hero')
