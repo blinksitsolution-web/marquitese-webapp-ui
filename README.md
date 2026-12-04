@@ -136,3 +136,7 @@ If the site lives in a subfolder, set `upload_url` in `config.php` to `/subfolde
 - `database/` — schema, seed, and `content.default.json` used by **Reset**
 
 `VITE_DATA_DRIVER=demo` or `production` is read at build time. The React screens do not change between the two.
+
+## Using Kiro
+
+Project steering, the website spec, and the `marqetise-build` skill are in `.kiro/`. [`.kiro/HOW-TO-USE.md`](.kiro/HOW-TO-USE.md) explains how to open them in Kiro.
