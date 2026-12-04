@@ -19,6 +19,7 @@ export function getPages(c) {
   const pages = [
     { id: 'home', name: 'Home', route: '/', icon: 'House', sections: [
       { id: 'hero', label: 'Hero', icon: 'Sparkles', path: [...P('home'), 'hero'], fields: [T('eyebrow', 'Eyebrow'), T('title', 'Headline', { hint: ACCENT, big: true }), A('text', 'Subheading'), L('cta1', 'Primary button'), L('cta2', 'Secondary button'), I('image', 'Background image'), LIST('chips', 'Floating chips')] },
+      { id: 'marquee', label: 'Marquee strip', icon: 'Type', path: [...P('home'), 'marquee'], hideable: true, fields: [LIST('items', 'Strip items (leave empty to show the service names)')] },
       { id: 'units', label: 'Business units bento', icon: 'LayoutGrid', path: [...P('home'), 'units'], hideable: true, fields: [T('eyebrow', 'Eyebrow'), T('title', 'Heading'), A('text', 'Intro text'), T('tagline', 'Tagline card'), T('taglineNote', 'Tagline note'),
         CARDS('units', 'Unit cards', [T('name', 'Name'), T('status', 'Status badge'), A('summary', 'Card text'), I('img', 'Card image')], { abs: ['units'], title: 'name', fixed: true }),
         CARDS('stats', 'Counters', [{ k: 'n', label: 'Number', type: 'number' }, T('label', 'Label')], { title: 'label', blank: { n: 0, label: 'New counter' } })] },
@@ -68,8 +69,8 @@ export function getPages(c) {
     { id: 'contact', name: 'Contact', route: '/contact', icon: 'Mail', sections: [
       { id: 'hero', label: 'Hero', icon: 'Sparkles', path: [...P('contact'), 'hero'], fields: [T('eyebrow', 'Eyebrow'), T('title', 'Headline', { hint: ACCENT, big: true }), A('text', 'Text')] },
       { id: 'form', label: 'Contact form', icon: 'Send', path: [...P('contact'), 'form'], fields: [LIST('interests', 'Interest chips'), T('button', 'Button label'), A('note', 'Note under the form')], more: { to: '/admin/submissions', label: 'Open the inbox' } },
-      { id: 'form', label: 'Contact details', icon: 'Phone', path: ['settings', 'contact'], fields: [T('email', 'Email'), T('phone', 'Phone / WhatsApp'), T('location', 'Location'), T('hours', 'Business hours')] },
-      { id: 'form', label: 'Map', icon: 'MapPin', path: [...P('contact'), 'map'], fields: [T('label', 'Map label')] },
+      { id: 'details', label: 'Contact details', icon: 'Phone', path: ['settings', 'contact'], fields: [T('email', 'Email'), T('phone', 'Phone / WhatsApp'), T('location', 'Location'), T('hours', 'Business hours')] },
+      { id: 'map', label: 'Map', icon: 'MapPin', path: [...P('contact'), 'map'], fields: [T('label', 'Map label')] },
     ] },
   ]
   return pages

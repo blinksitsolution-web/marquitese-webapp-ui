@@ -54,6 +54,7 @@ export default function Contact() {
             </form>
           </Reveal>
           <div className="contact-side">
+            <div data-section="details" className="contact-details">
             {[
               { i: 'Mail', t: 'Email', v: contact.email },
               { i: 'Phone', t: 'Phone / WhatsApp', v: contact.phone },
@@ -65,7 +66,8 @@ export default function Contact() {
                 <div><small>{c.t}</small><Val v={c.v} ph={`${c.t} — to be provided`} /></div>
               </Reveal>
             ))}
-            <Reveal className="map-ph" delay={0.3}>
+            </div>
+            <Reveal className="map-ph" delay={0.3} data-section="map">
               <div className="map-grid" aria-hidden="true" />
               <span className="map-pin"><span /></span>
               <p>{p.map.label}</p>

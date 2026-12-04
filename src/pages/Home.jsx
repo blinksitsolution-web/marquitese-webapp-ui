@@ -48,10 +48,11 @@ function Hero({ h }) {
   )
 }
 
-function Marquee({ services }) {
-  const items = services.map((s) => s.title)
+function Marquee({ m, services }) {
+  const items = (m?.items || []).filter(Boolean).length ? m.items.filter(Boolean) : services.map((s) => s.title)
+  if (!items.length) return null
   return (
-    <div className="marquee" aria-hidden="true">
+    <div className="marquee" aria-hidden="true" data-section="marquee">
       <div className="marquee-track">
         {[...items, ...items].map((t, i) => <span key={i}>{t}<img src="./mark.png" alt="" /></span>)}
       </div>
@@ -241,7 +242,7 @@ export default function Home() {
   return (
     <Page>
       {show('hero') && <Hero h={p.hero} />}
-      <Marquee services={c.services} />
+      {show('marquee') && <Marquee m={p.marquee} services={c.services} />}
       {show('units') && <Units u={p.units} units={c.units} />}
       {show('services') && <ServiceList c={p.services} services={c.services} />}
       {show('approach') && <Approach a={p.approach} />}

@@ -82,7 +82,7 @@ testimonials[]: { id, quote, name, role, company, published }
 caseStudies[]:  { id, title, tag, img, client, brief, results, concept, status }
 media[]:    { id, src, name, alt, w, h, kb, kind (Illustration|Logo|Upload), generated }
 pages: {
-  home:    { hero{eyebrow,title,text,image,cta1{label,to},cta2{label,to},chips[]}, units, services, approach, academy, work, cta }
+  home:    { hero{eyebrow,title,text,image,cta1{label,to},cta2{label,to},chips[]}, marquee{hidden,items[]}, units, services, approach, academy, work, cta }
   about:   { hero, banner, vision, timeline, values, priorities, team, cta }
   services:{ hero, detailCta, cta }
   academy: { hero, banner{...,stats[{v,label}]}, courses, why{eyebrow,title,text,feats[{icon,t,d}]}, gallery, cta }

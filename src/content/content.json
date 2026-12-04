@@ -727,6 +727,10 @@
           "Responsible practice"
         ]
       },
+      "marquee": {
+        "hidden": false,
+        "items": []
+      },
       "units": {
         "eyebrow": "Three business units · one direction",
         "title": "Growth, skills and safety — under one roof.",
