@@ -240,79 +240,225 @@ input[type=date].a-input { min-height: 41px; }
 .a-ph-n { display: inline-flex; align-items: center; gap: 5px; color: var(--a-accent); font-size: 12.5px; font-weight: 600; }
 .a-ok { display: inline-flex; align-items: center; gap: 5px; color: var(--a-green); font-size: 12.5px; font-weight: 600; }
 
-/* ---------- login (glassmorphism v2) ---------- */
-.login { position: relative; min-height: 100dvh; display: grid; place-items: center; padding: 48px 20px 56px; overflow: hidden; isolation: isolate;
-  background: radial-gradient(ellipse 70% 60% at 100% 0%, rgba(243,100,9,.28) 0%, transparent 60%), radial-gradient(ellipse 80% 70% at 0% 100%, rgba(11,42,120,.95) 0%, transparent 65%), linear-gradient(155deg, #113DA5 0%, #0B2A78 45%, #061642 100%); }
+/* ═══════════════════════════════════════════
+   LOGIN  — premium glassmorphism v3
+   Background: deep navy gradient + 3 ambient
+   colour orbs. Card: frosted glass with inner
+   highlight, shadow depth and hover shimmer.
+   Brand colours (#113DA5 / #F36409) unchanged.
+═══════════════════════════════════════════ */
 
-/* bg layers */
+/* ── page shell ── */
+.login {
+  position: relative;
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: 48px 20px 56px;
+  overflow: hidden;
+  isolation: isolate;
+  /* Rich layered navy — deepest in the centre, lighter navy top-left,
+     dark indigo bottom-right, plus the orange corner accent */
+  background:
+    radial-gradient(ellipse 55% 45% at 100% 0%,   rgba(243,100,9,.30)  0%, transparent 60%),
+    radial-gradient(ellipse 60% 55% at 0%   100%,  rgba(17,61,165,.85)  0%, transparent 65%),
+    radial-gradient(ellipse 70% 60% at 50%  110%,  rgba(6,22,66,.95)    0%, transparent 70%),
+    linear-gradient(145deg, #1340A8 0%, #0B2A78 38%, #061240 70%, #030A28 100%);
+}
+
+/* ── background scene ── */
 .lg-bg { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
-.lg-grid { position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px); background-size: 52px 52px; -webkit-mask-image: radial-gradient(80% 80% at 55% 50%, #000 20%, transparent); mask-image: radial-gradient(80% 80% at 55% 50%, #000 20%, transparent); }
+
+/* dot-grid overlay, fades toward edges */
+.lg-grid {
+  position: absolute; inset: 0;
+  background-image:
+    radial-gradient(circle, rgba(255,255,255,.55) 1px, transparent 1px);
+  background-size: 36px 36px;
+  -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 50%, #000 20%, transparent 100%);
+  mask-image:         radial-gradient(ellipse 85% 75% at 50% 50%, #000 20%, transparent 100%);
+  opacity: .18;
+}
+
+/* ambient colour orbs */
 .lg-blob { position: absolute; border-radius: 50%; pointer-events: none; }
-.lg-blob.a { width: 500px; height: 500px; right: -100px; top: -180px; background: radial-gradient(circle, rgba(243,100,9,.38), transparent 70%); filter: blur(60px); }
-.lg-blob.b { width: 480px; height: 480px; left: -160px; bottom: -160px; background: radial-gradient(circle, rgba(17,61,165,.7), transparent 70%); filter: blur(80px); }
-.lg-blob.c { width: 300px; height: 300px; left: 30%; top: 20%; background: radial-gradient(circle, rgba(79,123,234,.22), transparent 70%); filter: blur(60px); }
+.lg-blob.a {
+  width: 580px; height: 580px; right: -120px; top: -200px;
+  background: radial-gradient(circle, rgba(243,100,9,.42) 0%, transparent 70%);
+  filter: blur(72px);
+}
+.lg-blob.b {
+  width: 500px; height: 500px; left: -140px; bottom: -170px;
+  background: radial-gradient(circle, rgba(17,61,165,.65) 0%, transparent 70%);
+  filter: blur(90px);
+}
+.lg-blob.c {
+  width: 360px; height: 360px; left: 35%; top: 15%;
+  background: radial-gradient(circle, rgba(79,123,234,.18) 0%, transparent 70%);
+  filter: blur(60px);
+}
 
-/* flight SVG: covers full page, anchors plane destination to top-right */
-.lg-flight { position: absolute; top: 0; right: 0; width: 100%; height: 100%; z-index: 0; }
+/* plane SVG: full viewport, destination top-right */
+.lg-flight {
+  position: absolute; top: 0; right: 0;
+  width: 100%; height: 100%; z-index: 0;
+}
 
-/* glass card */
-.lg-glass { position: relative; z-index: 1; width: min(440px, 100%); display: grid; gap: 15px; padding: clamp(28px, 5vw, 44px);
-  border-radius: 28px;
-  background: linear-gradient(145deg, rgba(255,255,255,.18) 0%, rgba(255,255,255,.07) 100%);
-  border: 1px solid rgba(255,255,255,.22);
-  -webkit-backdrop-filter: blur(28px) saturate(160%); backdrop-filter: blur(28px) saturate(160%);
-  box-shadow: 0 40px 100px -24px rgba(4,14,48,.7), 0 1px 0 rgba(255,255,255,.3) inset, 0 -1px 0 rgba(0,0,0,.2) inset; }
+/* ── glass card ── */
+.lg-glass {
+  position: relative; z-index: 1;
+  width: min(448px, 100%);
+  display: grid; gap: 16px;
+  padding: clamp(30px, 5.5vw, 48px);
+  border-radius: 32px;
 
-/* logo inside card */
-.lg-brand-row { display: flex; align-items: center; margin-bottom: 4px; }
-.lg-card-logo { height: 30px; width: auto; }
+  /* 4-layer glass recipe */
+  background: linear-gradient(
+    145deg,
+    rgba(255,255,255,.18) 0%,
+    rgba(255,255,255,.08) 50%,
+    rgba(255,255,255,.04) 100%
+  );
+  border: 1px solid rgba(255,255,255,.20);
+  -webkit-backdrop-filter: blur(32px) saturate(180%) brightness(1.05);
+          backdrop-filter: blur(32px) saturate(180%) brightness(1.05);
+  box-shadow:
+    /* top-edge inner highlight — fakes glass thickness */
+    inset 0  1px 0   rgba(255,255,255,.35),
+    /* left-edge inner highlight */
+    inset 1px 0 0    rgba(255,255,255,.12),
+    /* deep coloured shadow */
+    0 32px 80px -16px rgba(3, 8, 32, .75),
+    /* mid-distance shadow */
+    0 12px 32px -8px  rgba(3, 8, 32, .45),
+    /* subtle blue ambient */
+    0  0   0   1px   rgba(17,61,165,.25);
 
-/* thin rule between logo and form fields */
-.lg-divider { height: 1px; background: linear-gradient(90deg, rgba(255,255,255,.25) 0%, rgba(255,255,255,.06) 100%); border: none; margin: 2px 0; }
+  transition: box-shadow .4s ease, transform .4s ease;
+}
+.lg-glass:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    inset 0  1px 0   rgba(255,255,255,.40),
+    inset 1px 0 0    rgba(255,255,255,.15),
+    0 40px 100px -16px rgba(3, 8, 32, .80),
+    0 16px 40px  -8px  rgba(3, 8, 32, .50),
+    0  0   0   1px    rgba(17,61,165,.35);
+}
 
-/* headings */
-.lg-head { display: grid; gap: 5px; }
-.lg-head h1 { font-size: 30px; line-height: 1.08; letter-spacing: -.025em; color: #fff; margin: 0; }
-.lg-head .a-eyebrow.light { color: rgba(255,255,255,.75); }
-.lg-head .a-sub { color: rgba(255,255,255,.65); font-size: 14px; margin: 0; }
+/* ── card header ── */
+.lg-brand-row { display: flex; align-items: center; margin-bottom: 2px; }
+.lg-card-logo  { height: 28px; width: auto; }
 
-/* fields */
-.lg-glass .a-label { color: rgba(255,255,255,.85); font-size: 13px; }
-.lg-glass .a-label a { color: #FF8A3D; font-weight: 600; }
-.lg-glass .a-input { background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.22); color: #fff; border-radius: 12px; }
-.lg-glass .a-input::placeholder { color: rgba(255,255,255,.38); }
-.lg-glass .a-input:hover { background: rgba(255,255,255,.14); border-color: rgba(255,255,255,.38); }
-.lg-glass .a-input:focus { background: rgba(255,255,255,.16); border-color: #F36409; box-shadow: 0 0 0 3px rgba(243,100,9,.3); }
-.lg-glass .a-inwrap > svg { color: rgba(255,255,255,.55); }
-.lg-glass .a-x { color: rgba(255,255,255,.7); border-radius: 8px; }
+.lg-divider {
+  height: 1px; border: none; margin: 2px 0;
+  background: linear-gradient(90deg,
+    rgba(255,255,255,.0) 0%,
+    rgba(255,255,255,.22) 30%,
+    rgba(255,255,255,.22) 70%,
+    rgba(255,255,255,.0) 100%);
+}
+
+.lg-head { display: grid; gap: 6px; }
+.lg-head h1 { font-size: 29px; line-height: 1.08; letter-spacing: -.03em; color: #fff; margin: 0; }
+.lg-head .a-eyebrow.light { color: rgba(255,255,255,.75); font-size: 11px; }
+.lg-head .a-sub { color: rgba(255,255,255,.60); font-size: 13.5px; margin: 0; }
+
+/* ── field labels ── */
+.lg-glass .a-label       { color: rgba(255,255,255,.88); font-size: 12.5px; font-weight: 600; }
+.lg-glass .a-label a     { color: #FF8A3D; font-weight: 600; }
+
+/* ── inputs — frosted with orange focus ── */
+.lg-glass .a-input {
+  background  : rgba(255,255,255,.08);
+  border      : 1px solid rgba(255,255,255,.18);
+  color       : #fff;
+  border-radius: 14px;
+  transition  : background .2s, border-color .2s, box-shadow .2s;
+}
+.lg-glass .a-input::placeholder { color: rgba(255,255,255,.32); }
+.lg-glass .a-input:hover {
+  background   : rgba(255,255,255,.13);
+  border-color : rgba(255,255,255,.32);
+}
+.lg-glass .a-input:focus {
+  background   : rgba(255,255,255,.15);
+  border-color : #F36409;
+  box-shadow   : 0 0 0 3px rgba(243,100,9,.30),
+                 inset 0 1px 0 rgba(255,255,255,.12);
+  outline      : none;
+}
+.lg-glass .a-inwrap > svg { color: rgba(255,255,255,.50); }
+.lg-glass .a-x { color: rgba(255,255,255,.65); border-radius: 8px; }
 .lg-glass .a-x:hover { background: rgba(255,255,255,.18); color: #fff; }
 
-/* remember + submit */
-.lg-remember { display: flex; align-items: center; gap: 8px; color: rgba(255,255,255,.72); font-size: 13px; }
+/* ── remember checkbox ── */
+.lg-remember {
+  display: flex; align-items: center; gap: 9px;
+  color: rgba(255,255,255,.70); font-size: 13px;
+}
 .lg-remember input { accent-color: #F36409; width: 15px; height: 15px; cursor: pointer; }
-.lg-submit { width: 100%; font-size: 15px; letter-spacing: .01em; }
 
-/* notes */
-.lg-note { display: flex; gap: 8px; align-items: flex-start; font-size: 12.5px; color: rgba(255,255,255,.75); padding: 11px 13px; border-radius: 12px; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.18); line-height: 1.5; }
-.lg-note b { color: #fff; }
+/* ── submit — orange gradient pill ── */
+.lg-submit {
+  width: 100%;
+  /* override a-btn-accent with a richer gradient */
+  background: linear-gradient(130deg, #F36409 0%, #E05200 100%) !important;
+  box-shadow : 0 6px 24px -6px rgba(243,100,9,.65),
+               inset 0 1px 0 rgba(255,200,120,.30) !important;
+  border-radius: 14px;
+  font-size: 15px; letter-spacing: .01em;
+  transition: transform .2s ease, box-shadow .2s ease, background .2s !important;
+}
+.lg-submit:hover:not(:disabled) {
+  transform  : translateY(-2px);
+  box-shadow : 0 10px 32px -6px rgba(243,100,9,.75),
+               inset 0 1px 0 rgba(255,200,120,.30) !important;
+}
+.lg-submit:active:not(:disabled) { transform: translateY(0); }
+
+/* ── notes ── */
+.lg-note {
+  display: flex; gap: 8px; align-items: flex-start;
+  font-size: 12px; line-height: 1.55;
+  color: rgba(255,255,255,.70);
+  padding: 11px 14px; border-radius: 14px;
+  background: rgba(255,255,255,.07);
+  border: 1px solid rgba(255,255,255,.14);
+}
+.lg-note b   { color: rgba(255,255,255,.92); }
 .lg-note svg { flex: none; margin-top: 2px; color: #FF8A3D; }
-.lg-err { background: rgba(220,80,60,.22); border-color: rgba(255,138,61,.5); color: #FFE4DE; }
-.lg-err svg { color: #FFB3A6; }
+.lg-err {
+  background   : rgba(220,60,60,.20);
+  border-color : rgba(255,120,90,.40);
+  color        : #FFD6CF;
+}
+.lg-err svg { color: #FF9B8A; }
 
-/* tagline */
-.lg-tag { position: absolute; bottom: 18px; left: 0; right: 0; text-align: center; font-family: var(--mono); font-size: 11px; letter-spacing: .15em; text-transform: uppercase; color: rgba(255,255,255,.4); z-index: 2; pointer-events: none; }
+/* ── tagline ── */
+.lg-tag {
+  position: absolute; bottom: 18px; left: 0; right: 0;
+  text-align: center;
+  font-family: var(--mono); font-size: 11px;
+  letter-spacing: .15em; text-transform: uppercase;
+  color: rgba(255,255,255,.35); z-index: 2; pointer-events: none;
+}
 
-/* fields shared */
+/* ── shared field wrappers (used outside login too) ── */
 .a-inwrap { position: relative; display: flex; align-items: center; }
 .a-inwrap > svg { position: absolute; left: 13px; color: var(--a-muted); pointer-events: none; }
 .a-inwrap .a-input { padding: 12px 40px 12px 40px; font-size: 15px; }
-.a-inwrap .a-x { position: absolute; right: 6px; } .a-inwrap .a-x:hover { background: var(--a-hover); color: var(--a-text); }
+.a-inwrap .a-x { position: absolute; right: 6px; }
+.a-inwrap .a-x:hover { background: var(--a-hover); color: var(--a-text); }
 
-/* mobile */
-@media (max-width: 480px) {
-  .login { padding: 36px 16px 48px; }
-  .lg-head h1 { font-size: 26px; }
-  .lg-flight { opacity: .45; }
+/* ── mobile ── */
+@media (max-width: 520px) {
+  .login { padding: 36px 14px 48px; align-items: flex-start; padding-top: 60px; }
+  .lg-glass { border-radius: 24px; gap: 14px; }
+  .lg-head h1 { font-size: 25px; }
+  .lg-flight { opacity: .4; }
+  .lg-blob.a { width: 320px; height: 320px; }
+  .lg-blob.b { width: 300px; height: 300px; }
 }
 
 /* ---------- dashboard ---------- */
