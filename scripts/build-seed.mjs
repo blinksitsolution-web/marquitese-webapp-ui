@@ -139,7 +139,7 @@ function emitContent(status) {
     out(content.caseStudies.map((t, i) => `  (${q(status)}, ${q(t.id)}, ${q(t.title)}, ${q(t.tag || '')}, ${q(t.img || '')}, ${q(t.client || '')}, ${q(t.brief || '')}, ${q(t.results || '')}, ${t.concept ? 1 : 0}, ${q(t.status || 'Published')}, ${i})`).join(',\n') + ';')
   }
   if (content.media?.length) {
-    out('INSERT INTO media_assets (status, media_key, src, name, alt, width, height, kb, kind, generated, sort_order) VALUES')
+    out('INSERT INTO media_assets (status, media_key, src, name, alt, width, height, kb, kind, `generated`, sort_order) VALUES')
     out(content.media.map((m, i) => `  (${q(status)}, ${q(m.id)}, ${q(m.src)}, ${q(m.name)}, ${q(m.alt || '')}, ${m.w || 0}, ${m.h || 0}, ${m.kb || 0}, ${q(m.kind || 'Upload')}, ${m.generated ? 1 : 0}, ${i})`).join(',\n') + ';')
   }
   out('')

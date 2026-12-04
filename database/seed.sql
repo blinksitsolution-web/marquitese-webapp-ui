@@ -290,7 +290,7 @@ INSERT INTO testimonials (status, quote_key, quote, name, role_title, company, p
 INSERT INTO case_studies (status, case_key, title, tag, img, client, brief, results, concept, publish_status, sort_order) VALUES
   ('draft', 'cs1', 'Social content system', 'Social media · Content', '/img/case-1.webp', '', '', '', 1, 'Published', 0),
   ('draft', 'cs2', 'Brand identity & website copy', 'Brand · Copywriting', '/img/case-2.webp', '', '', '', 1, 'Published', 1);
-INSERT INTO media_assets (status, media_key, src, name, alt, width, height, kb, kind, generated, sort_order) VALUES
+INSERT INTO media_assets (status, media_key, src, name, alt, width, height, kb, kind, `generated`, sort_order) VALUES
   ('draft', '/img/about-team.webp', '/img/about-team.webp', 'about-team.webp', 'Illustrative: a creative team collaborating around a storyboard wall', 1280, 720, 92, 'Illustration', 1, 0),
   ('draft', '/img/academy-class.webp', '/img/academy-class.webp', 'academy-class.webp', 'Illustrative: learners working together on laptops with a facilitator', 1280, 720, 70, 'Illustration', 1, 1),
   ('draft', '/img/case-1.webp', '/img/case-1.webp', 'case-1.webp', 'Concept mockup: social content system', 1152, 864, 69, 'Illustration', 1, 2),
@@ -557,7 +557,7 @@ INSERT INTO testimonials (status, quote_key, quote, name, role_title, company, p
 INSERT INTO case_studies (status, case_key, title, tag, img, client, brief, results, concept, publish_status, sort_order) VALUES
   ('published', 'cs1', 'Social content system', 'Social media · Content', '/img/case-1.webp', '', '', '', 1, 'Published', 0),
   ('published', 'cs2', 'Brand identity & website copy', 'Brand · Copywriting', '/img/case-2.webp', '', '', '', 1, 'Published', 1);
-INSERT INTO media_assets (status, media_key, src, name, alt, width, height, kb, kind, generated, sort_order) VALUES
+INSERT INTO media_assets (status, media_key, src, name, alt, width, height, kb, kind, `generated`, sort_order) VALUES
   ('published', '/img/about-team.webp', '/img/about-team.webp', 'about-team.webp', 'Illustrative: a creative team collaborating around a storyboard wall', 1280, 720, 92, 'Illustration', 1, 0),
   ('published', '/img/academy-class.webp', '/img/academy-class.webp', 'academy-class.webp', 'Illustrative: learners working together on laptops with a facilitator', 1280, 720, 70, 'Illustration', 1, 1),
   ('published', '/img/case-1.webp', '/img/case-1.webp', 'case-1.webp', 'Concept mockup: social content system', 1152, 864, 69, 'Illustration', 1, 2),

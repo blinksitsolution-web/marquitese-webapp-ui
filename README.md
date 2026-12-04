@@ -69,6 +69,57 @@ Schema: `database/schema.sql` (includes `bookings` and `booking_settings`). Seed
 
 Already imported an older schema? Do not re-import `seed.sql` (it wipes the site). In phpMyAdmin, import `database/migrate-bookings.sql` once. That adds the bookings tables and the default calendar: Monday–Saturday, 09:00–17:00 Africa/Accra, 30-minute slots, Sunday closed. Change those under Admin → Bookings.
 
+### Local setup on macOS (Homebrew)
+
+One-time setup — PHP 8, MySQL, database, config, then both servers:
+
+```bash
+# 1. Install PHP and MySQL (Homebrew, no XAMPP/MAMP/Docker)
+brew install php mysql
+brew services start mysql
+
+# 2. Create the database and import schema + seed
+mysql -u root -e "CREATE DATABASE marqetise CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;"
+mysql -u root marqetise < database/schema.sql
+mysql -u root marqetise < database/seed.sql
+
+# 3. Local API config (root user, empty password by default on Homebrew MySQL)
+cp api/config.example.php api/config.php
+#   then edit api/config.php: db.host=127.0.0.1, db.name=marqetise,
+#   db.user=root, db.pass='' (or your MySQL root password), debug=true
+
+# 4. Set the owner password (the seed ships an unusable hash)
+php -r "echo password_hash('YOUR-LOCAL-PASSWORD', PASSWORD_DEFAULT), PHP_EOL;"
+mysql -u root marqetise -e "UPDATE admin_users SET password_hash='PASTE-HASH-HERE' WHERE email='james@marqetise.example';"
+
+# 5. Install JS dependencies
+npm install
+```
+
+Start everything with one command (PHP API on `127.0.0.1:8099` + Vite with the production data driver):
+
+```bash
+npm run dev:full
+```
+
+- Site: http://localhost:5173/
+- Admin: http://localhost:5173/admin.html (sign in with the owner email and the password you set)
+
+The Vite dev server proxies `/api/*` to the PHP server, so cookies and the CSRF token work in the browser. To run the pieces separately: `php -S 127.0.0.1:8099 -t api api/dev-router.php` and `npm run dev:api`.
+
+Notes: Homebrew's MySQL `root` has no password on a fresh install. If you set one, put it in `api/config.php` (gitignored). Stop the stack with Ctrl-C; stop MySQL with `brew services stop mysql`. `api/dev-router.php` is a dev-only router for `php -S` — Apache on the live host uses `api/.htaccess` instead.
+
+**No-sudo alternative (portable stack).** If `/usr/local` is not writable (Homebrew can't install), a self-contained PHP + MySQL can live in `~/.marqdev` with its own `my.cnf` (port 3306) and `bin/php` / `bin/mysql`. Keep that directory on `PATH` when starting, or use its `start-marqetise.sh`:
+
+```bash
+~/.marqdev/start-marqetise.sh     # starts MySQL (if down) + npm run dev:full
+~/.marqdev/stop-mysql.sh
+```
+
+`api/config.php` then points at `127.0.0.1` with that stack's own user. The owner login for the local database is stored outside the repo (e.g. `~/.marqdev/LOCAL-ADMIN-LOGIN.txt`, never committed).
+
+**MySQL 8 note.** The `media_assets.generated` column is quoted with backticks in `schema.sql`, `seed.sql` and `api/src/ContentStore.php` because `GENERATED` is a reserved word in MySQL 8. Keep the quotes when editing.
+
 ### Run the API on this machine
 
 ```bash

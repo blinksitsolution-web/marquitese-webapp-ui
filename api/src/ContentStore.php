@@ -362,7 +362,7 @@ final class ContentStore
                 if (!is_array($row)) {
                     continue;
                 }
-                self::insert($pdo, 'INSERT INTO media_assets (status, media_key, src, name, alt, width, height, kb, kind, generated, sort_order) VALUES (?,?,?,?,?,?,?,?,?,?,?)', [
+                self::insert($pdo, 'INSERT INTO media_assets (status, media_key, src, name, alt, width, height, kb, kind, `generated`, sort_order) VALUES (?,?,?,?,?,?,?,?,?,?,?)', [
                     $status, self::clip($row['id'] ?? ('m' . $i), 190), (string) ($row['src'] ?? ''),
                     self::clip($row['name'] ?? '', 190), self::clip($row['alt'] ?? '', 500),
                     (int) ($row['w'] ?? 0), (int) ($row['h'] ?? 0), (int) ($row['kb'] ?? 0),

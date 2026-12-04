@@ -292,7 +292,7 @@ CREATE TABLE media_assets (
   height INT NOT NULL DEFAULT 0,
   kb INT NOT NULL DEFAULT 0,
   kind VARCHAR(40) NOT NULL DEFAULT 'Upload',
-  generated TINYINT(1) NOT NULL DEFAULT 0,
+  `generated` TINYINT(1) NOT NULL DEFAULT 0,
   sort_order INT NOT NULL DEFAULT 0,
   PRIMARY KEY (status, media_key)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite",
     "dev:api": "VITE_DATA_DRIVER=production vite",
+    "dev:full": "node scripts/dev-full.mjs",
     "build": "vite build",
     "build:demo": "VITE_DATA_DRIVER=demo vite build",
     "build:production": "VITE_DATA_DRIVER=production vite build",
