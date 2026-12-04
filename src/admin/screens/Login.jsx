@@ -5,46 +5,34 @@ import { useAdmin } from '../state.jsx'
 import { Ic, ease } from '../ui.jsx'
 import { isDemoMode, DEMO_EMAIL, DEMO_PASSWORD } from '../../api/mode.js'
 
-/* ─── animated paper-plane flight to top-right ─── */
 function Flight() {
-  const d = 'M 20 420 C 120 390, 240 310, 380 220 S 560 90, 620 10'
+  const d = 'M 30 320 C 100 290, 200 200, 320 160 S 480 60, 540 20'
   return (
-    <svg className="lg-flight" viewBox="0 0 640 440" aria-hidden="true" preserveAspectRatio="xMaxYMin meet">
-      <motion.path d={d} fill="none" stroke="rgba(255,255,255,.22)" strokeWidth="1.5"
-        strokeDasharray="4 14" strokeLinecap="round"
+    <svg className="lg-flight" viewBox="0 0 560 340" aria-hidden="true" preserveAspectRatio="xMaxYMin meet">
+      <motion.path d={d} fill="none" stroke="rgba(255,255,255,.35)"
+        strokeWidth="1.5" strokeDasharray="4 12" strokeLinecap="round"
         initial={{ pathLength: 0 }} animate={{ pathLength: 1 }}
-        transition={{ duration: 3, ease: 'easeInOut', delay: 0.6 }} />
-      {/* destination ring — top-right */}
+        transition={{ duration: 2.6, ease: 'easeInOut', delay: 0.5 }} />
       <motion.g initial={{ scale: 0, opacity: 0 }} animate={{ scale: 1, opacity: 1 }}
-        transition={{ delay: 3.3, type: 'spring', stiffness: 220, damping: 18 }}
-        style={{ transformOrigin: '620px 10px' }}>
-        <circle cx="620" cy="10" r="44" fill="rgba(243,100,9,.10)" />
-        <circle cx="620" cy="10" r="26" fill="rgba(243,100,9,.22)" />
-        <circle cx="620" cy="10" r="11" fill="#F36409" />
+        transition={{ delay: 2.9, type: 'spring', stiffness: 240, damping: 16 }}
+        style={{ transformOrigin: '540px 20px' }}>
+        <circle cx="540" cy="20" r="38" fill="rgba(243,100,9,.14)" />
+        <circle cx="540" cy="20" r="22" fill="rgba(243,100,9,.26)" />
+        <circle cx="540" cy="20" r="10" fill="#F36409" />
       </motion.g>
-      {/* plane */}
       <motion.g style={{ offsetPath: `path('${d}')`, offsetRotate: 'auto' }}
         initial={{ offsetDistance: '0%' }} animate={{ offsetDistance: '100%' }}
-        transition={{ duration: 3, ease: 'easeInOut', delay: 0.6 }}>
-        <path d="M-13 -8 L15 0 L-13 8 L-5 0 Z" fill="rgba(255,255,255,.9)" />
+        transition={{ duration: 2.6, ease: 'easeInOut', delay: 0.5 }}>
+        <path d="M-12 -8 L14 0 L-12 8 L-5 0 Z" fill="#fff" />
       </motion.g>
     </svg>
   )
 }
 
-/* ─── pitch column bullets ─── */
-const PITCH = [
-  ['FileText',    'Edit every landing page section by section'],
-  ['MonitorPlay', 'Live desktop & mobile preview as you type'],
-  ['Inbox',       'Contact, waitlist & booking inbox in one place'],
-]
-
-/* ─── trust logo strip (placeholder initials) ─── */
-const LOGOS = ['MQ', 'DG', 'AC', 'SK']
-
 export default function Login() {
   const { login, session } = useAdmin()
-  const nav = useNavigate(); const loc = useLocation()
+  const nav = useNavigate()
+  const loc = useLocation()
   const demo = isDemoMode()
   const [email, setEmail] = useState(demo ? DEMO_EMAIL : '')
   const [pw,    setPw]    = useState(demo ? DEMO_PASSWORD : '')
@@ -67,81 +55,42 @@ export default function Login() {
 
   return (
     <div className="login">
-
-      {/* ── aurora background ── */}
-      <div className="lg-bg" aria-hidden="true">
-        <div className="lg-grid" />
-        <span className="lg-blob teal"  />
-        <span className="lg-blob rose"  />
-        <span className="lg-blob navy"  />
-        <span className="lg-blob amber" />
+      {/* ── left: hero image panel ── */}
+      <div className="lg-panel" aria-hidden="true">
+        <img src="./img/hero.webp" alt="" className="lg-panel-img" />
+        {/* blue brand gradient overlay */}
+        <div className="lg-panel-shade" />
+        {/* subtle dot-grid over the shade */}
+        <div className="lg-panel-grid" />
+        {/* paper-plane flight to top-right */}
         <Flight />
+        {/* logo + tagline bottom-left of panel */}
+        <div className="lg-panel-brand">
+          <motion.img src="./logo-white.png" alt="Marqetise"
+            className="lg-panel-logo"
+            initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, ease }} />
+          <motion.p className="lg-panel-tag"
+            initial={{ opacity: 0 }} animate={{ opacity: 1 }}
+            transition={{ delay: 0.4 }}>
+            Beyond Marketing.
+          </motion.p>
+        </div>
       </div>
 
-      {/* ── sticky translucent nav ── */}
-      <nav className="lg-nav" aria-label="Studio navigation">
-        <img src="./logo-white.png" alt="Marqetise" className="lg-nav-logo" />
-        <span className="lg-nav-badge">Content Studio</span>
-      </nav>
-
-      {/* ── split layout ── */}
-      <div className="lg-split">
-
-        {/* left pitch column */}
-        <motion.div className="lg-pitch"
-          initial={{ opacity: 0, x: -24 }} animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.7, ease, delay: 0.1 }}>
-          <span className="lg-pitch-badge"><span className="lg-pitch-dot" />Studio v2 — live</span>
-          <h2 className="lg-pitch-title">
-            Manage<br />
-            <span className="lg-pitch-accent">every page</span><br />
-            of Marqetise.
-          </h2>
-          <p className="lg-pitch-sub">
-            Edit, preview and publish your site — services, academy courses,
-            contact details and booking settings — from one place.
-          </p>
-          <ul className="lg-bullets">
-            {PITCH.map(([icon, text], i) => (
-              <motion.li key={text}
-                initial={{ opacity: 0, x: -16 }} animate={{ opacity: 1, x: 0 }}
-                transition={{ delay: 0.5 + i * 0.1, duration: 0.5, ease }}>
-                <span className="lg-bullet-ic"><Ic n={icon} size={15} /></span>
-                {text}
-              </motion.li>
-            ))}
-          </ul>
-          {/* trust strip */}
-          <div className="lg-trust">
-            <div className="lg-trust-logos">
-              {LOGOS.map((l) => <span key={l} className="lg-trust-logo">{l}</span>)}
-            </div>
-            <p>Trusted by the team building beyond marketing.</p>
-          </div>
-        </motion.div>
-
-        {/* right glass card */}
+      {/* ── right: glass form ── */}
+      <div className="lg-right">
         <motion.form className="lg-glass" onSubmit={submit}
-          initial={{ opacity: 0, y: 32, scale: 0.97 }}
+          initial={{ opacity: 0, y: 24, scale: 0.98 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
-          transition={{ duration: 0.65, ease, delay: 0.2 }}>
+          transition={{ duration: 0.6, ease, delay: 0.15 }}>
 
+          {/* header */}
           <div className="lg-head">
+            <p className="lg-eyebrow">Content Studio</p>
             <h1>Welcome back</h1>
             <p className="lg-sub">Sign in to manage the Marqetise website.</p>
           </div>
-
-          {/* SSO row */}
-          <div className="lg-sso">
-            <button type="button" className="lg-sso-btn" disabled>
-              <Ic n="Globe" size={16} /><span>Google</span>
-            </button>
-            <button type="button" className="lg-sso-btn" disabled>
-              <Ic n="Command" size={16} /><span>GitHub</span>
-            </button>
-          </div>
-
-          <div className="lg-or"><span>or with email</span></div>
 
           {/* email */}
           <label className="a-field">
@@ -168,8 +117,8 @@ export default function Login() {
                 onChange={(e) => setPw(e.target.value)}
                 required autoComplete="current-password"
                 placeholder="••••••••" />
-              <button type="button" className="a-x" onClick={() => setShow(!show)}
-                aria-label="Show password">
+              <button type="button" className="a-x"
+                onClick={() => setShow(!show)} aria-label="Show password">
                 <Ic n={show ? 'EyeOff' : 'Eye'} size={15} />
               </button>
             </span>
@@ -177,13 +126,13 @@ export default function Login() {
 
           <label className="lg-remember">
             <input type="checkbox" defaultChecked />
-            Remember me
+            Keep me signed in
           </label>
 
-          {/* gradient CTA */}
+          {/* CTA */}
           <button className="lg-cta" disabled={busy}>
             {busy ? <span className="a-spin" /> : <Ic n="ArrowRight" size={17} />}
-            <span>{busy ? 'Signing in…' : 'Sign in to Studio'}</span>
+            <span>{busy ? 'Signing in…' : 'Sign in'}</span>
           </button>
 
           {err && (
@@ -200,13 +149,11 @@ export default function Login() {
           ) : (
             <p className="lg-note">
               <Ic n="Info" size={13} />
-              SSO is disabled on this install. Sign in with the admin account.
+              Sign in with the admin account created for this site.
             </p>
           )}
         </motion.form>
       </div>
-
-      <p className="lg-tag" aria-hidden="true">Beyond Marketing.</p>
     </div>
   )
 }
