@@ -11,3 +11,6 @@ api/storage/*
 *.log
 .playwright/
 test-results/
+
+# deploy packages
+*.zip
