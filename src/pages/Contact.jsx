@@ -50,7 +50,7 @@ export default function Contact() {
               </div>
               <label><span>Message</span><textarea name="message" rows="5" placeholder="What would you like to achieve?" /></label>
               <Btn type="submit" icon="Send">{p.form.button}</Btn>
-              <p className="form-note">{err || (sent ? (isDemoMode() ? 'Thanks — your message is in the admin inbox (demo, this browser).' : 'Thanks — your message has been received.') : (isDemoMode() ? 'Demo mode: this form is saved to the admin inbox in this browser. Nothing is emailed.' : p.form.note))}</p>
+              <p className="form-note" aria-live="polite">{err || (sent ? (isDemoMode() ? 'Thanks — your message is in the admin inbox (demo, this browser).' : 'Thanks — your message has been received.') : (isDemoMode() ? 'Demo mode: this form is saved to the admin inbox in this browser. Nothing is emailed.' : p.form.note))}</p>
             </form>
           </Reveal>
           <div className="contact-side">

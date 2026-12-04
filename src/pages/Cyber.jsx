@@ -56,7 +56,7 @@ export default function Cyber() {
               <label><span>Name</span><input name="name" required type="text" placeholder="Your name" /></label>
               <label><span>Email</span><input name="email" required type="email" placeholder="you@company.com" /></label>
               <Btn type="submit" icon="Send">{p.waitlist.button}</Btn>
-              <p className="form-note">{err || (sent ? (isDemoMode() ? 'Thanks — you’re on the list (saved to the admin inbox in this browser).' : 'Thanks — you’re on the list.') : (isDemoMode() ? 'Demo mode: sign-ups are saved to the admin inbox in this browser, not emailed yet.' : 'Your details are stored for the team. This form does not send email.'))}</p>
+              <p className="form-note" aria-live="polite">{err || (sent ? (isDemoMode() ? 'Thanks — you’re on the list (saved to the admin inbox in this browser).' : 'Thanks — you’re on the list.') : (isDemoMode() ? 'Demo mode: sign-ups are saved to the admin inbox in this browser, not emailed yet.' : 'Your details are stored for the team. This form does not send email.'))}</p>
             </form>
           </Reveal>
         </div>

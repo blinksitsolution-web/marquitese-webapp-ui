@@ -157,7 +157,11 @@ export default function Book() {
       setDone(res.booking)
     } catch (e) {
       setErr(e.message || 'Could not save the booking.')
-      if (/time|date|booked|closed|passed|blocked/i.test(e.message || '')) setStep(2)
+      // A slot clash (409) always returns to the Time step. A 422 about the
+      // date/time (passed, closed, blocked) does too; field errors stay here.
+      const clash = e.status === 409
+        || (e.status === 422 && /time|date|slot|booked|closed|passed|blocked/i.test(e.message || ''))
+      if (clash) { setStep(2); setTick((n) => n + 1) }
     } finally { setBusy(false) }
   }
 
@@ -240,7 +244,7 @@ export default function Book() {
                             </button>
                           ))}
                         </div>
-                        {slotsNote && <p className="form-note">{slotsNote}</p>}
+                        {slotsNote && <p className="form-note" role="status">{slotsNote}</p>}
                       </div>
                     )}
                     {step === 3 && (
@@ -270,7 +274,7 @@ export default function Book() {
                           <div><dt>Phone</dt><dd>{form.phone}</dd></div>
                           {form.message && <div><dt>Note</dt><dd>{form.message}</dd></div>}
                         </dl>
-                        {err && <p className="form-note book-err">{err}</p>}
+                        {err && <p className="form-note book-err" role="alert">{err}</p>}
                         <div className="book-actions">
                           <Btn onClick={confirm} icon="Send">{busy ? 'Saving…' : 'Confirm booking'}</Btn>
                           <Btn variant="ghost" icon="ArrowLeft" onClick={() => setStep(3)}>Edit details</Btn>
@@ -280,7 +284,7 @@ export default function Book() {
                   </motion.div>
                 </AnimatePresence>
                 {step < 4 && step > 0 && <div className="book-back"><button type="button" onClick={() => setStep(step - 1)}><Icon name="ArrowLeft" size={16} /> Back</button></div>}
-                {err && step !== 4 && <p className="form-note book-err">{err}</p>}
+                {err && step !== 4 && <p className="form-note book-err" role="alert">{err}</p>}
               </>
             )}
             </div>
